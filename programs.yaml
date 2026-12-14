@@ -416,13 +416,13 @@
 
 - name: SAS
   url: https://www.flysas.com
-  platform: hackerone
+  platform: none
   visibility: public
   type: vdp
-  program_url: https://hackerone.com/sas_legacy
-  rewards: [hall-of-fame]
+  program_url: https://www.sasgroup.net/contact/vulnerability-disclosure-policy/
+  rewards: []
   security_txt: https://www.flysas.com/.well-known/security.txt
-  comment: Scandinavian Airlines, skandinavisk flyselskap med stor virksomhet i Norge. / Scandinavian Airlines, a Scandinavian airline with major operations in Norway.
+  comment: Ingen dusør. SAS kan gi anerkjennelse etter en individuell vurdering. / No bounty. SAS may offer recognition at its discretion.
 
 - name: Telenor
   url: https://www.telenor.com
@@ -908,3 +908,142 @@
   program_url: https://whereby.com/information/security/vdp/
   rewards: [hall-of-fame]
   comment: Eventuell kompensasjon vurderes individuelt. / Compensation is discretionary.
+
+- name: ITX Norge
+  url: https://itxuc.com
+  platform: none
+  visibility: public
+  type: vdp
+  program_url: https://itxuc.com/vulnerability-disclosure-policy/
+  rewards: [hall-of-fame]
+  comment: Offentlig anerkjennelse, ingen pengedusør. / Public credit, no cash reward.
+
+- name: Xplora Technologies
+  url: https://xplora.no
+  platform: none
+  visibility: public
+  type: bug-bounty
+  program_url: https://static.myxplora.com/vdp/
+  rewards: [money]
+  comment: Xplora vurderer hver rapport og kan gi dusør i euro. / Xplora reviews each report and may award a bounty in euros.
+
+- name: Preppio
+  url: https://www.preppio.com
+  platform: none
+  visibility: public
+  type: vdp
+  program_url: https://www.preppio.com/vulnerability-disclosure-program
+  rewards: []
+  comment: Eventuell belønning vurderes individuelt. / Rewards are discretionary.
+
+- name: Finago
+  url: https://finago.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://finago.no/trust-center/sikkerhet
+  rewards: []
+  comment: Se avsnittet om rapportering av sårbarheter. / See the vulnerability reporting section.
+
+- name: Veisla Software
+  url: https://veislasoftware.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://veislasoftware.no/no/disclosure
+  rewards: []
+  comment: Gjelder Veisla. Ingen betalt dusørordning. / Covers Veisla. No paid bounty program.
+
+- name: Gi Effektivt
+  url: https://gieffektivt.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://gieffektivt.no/responsible-disclosure
+  rewards: [hall-of-fame]
+  comment: Offentlig anerkjennelse, ingen pengedusør. / Public credit, no cash reward.
+
+- name: Postkodelotteriet
+  url: https://www.postkodelotteriet.no
+  platform: intigriti
+  visibility: public
+  type: vdp
+  program_url: https://app.intigriti.com/programs/postcodelotterygroup/postcodelotterygroupvdp/detail
+  rewards: []
+  source: https://www.postkodelotteriet.no/ovrigt/responsible-disclosure.html
+  source_name: Postkodelotteriet
+  comment: Rapporter via konsernets program. Ingen pengedusør. / Report through the group program. No cash reward.
+
+- name: Swedbank
+  url: https://www.swedbank.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://www.swedbank.no/kontakt-oss/har-du-funnet-et-sikkerhetshull.html
+  rewards: []
+  comment: Norsk rapporteringsside. Banken anbefaler PGP. / Norwegian reporting page. The bank recommends PGP.
+
+- name: Clevo
+  url: https://clevo.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://clevo.no/ansvarlig-varsling
+  rewards: []
+  comment: Kan gi offentlig anerkjennelse etter ønske. / Public credit available on request.
+
+- name: Tally
+  url: https://www.tally.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://www.tally.no/sikkerhet
+  rewards: []
+  comment: Se «Ansvarlig rapportering av sårbarheter». / See the responsible disclosure section.
+
+- name: Klarbok
+  url: https://klarbok.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://klarbok.no/sikkerhet.html
+  rewards: []
+  comment: Se punkt 10 om ansvarlig rapportering. / See section 10 on responsible disclosure.
+
+- name: nimly
+  url: https://nimly.no
+  platform: none
+  visibility: public
+  type: vdp
+  program_url: https://nimly.no/rapportering-av-sarbarheter/
+  rewards: []
+  comment: For sårbarheter i produkter og tjenester fra nimly. / For vulnerabilities in nimly products and services.
+
+- name: Kravklar
+  url: https://kravklar.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://kravklar.no/security
+  rewards: []
+  security_txt: https://kravklar.no/.well-known/security.txt
+  comment: Se «Sårbarhetsrapportering». / See the vulnerability reporting section.
+
+- name: Anvist
+  url: https://anvist.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://anvist.no/sikkerhet
+  rewards: []
+  comment: Kan kreditere innmelderen etter retting. / May credit the reporter after a fix.
+
+- name: Universitetet i Oslo
+  url: https://www.uio.no
+  unit: Nettskjema
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://www.uio.no/tjenester/it/adm-app/nettskjema/mer-om/informasjonssikkerhet/responsible-disclosure.html
+  rewards: []
+  comment: Egne retningslinjer for Nettskjema. Ingen dusørordning. / Separate policy for Nettskjema. No bounty program.
