@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: [programs.yaml, scripts/render.py, README.md, .github/workflows/render.yml]
   pull_request:
-    paths: [programs.yaml, scripts/render.py, README.md, .github/workflows/render.yml]
+    paths: [tests/**, programs.yaml, scripts/render.py, README.md, .github/workflows/render.yml]
 
 permissions:
   contents: read
@@ -16,17 +16,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
       - run: pip install pyyaml
+      - run: python3 -m unittest discover -s tests
       - name: Validate data
         run: python3 scripts/render.py --validate
       # Contributors may edit only programs.yaml; README is rendered on main.
       # If a PR does touch README.md, its generated parts must match the data.
       - name: Check README is in sync (run scripts/render.py if this fails)
         run: |
-          git fetch --depth=1 origin "$BASE_SHA"
           if git diff --name-only "$BASE_SHA" HEAD | grep -qx README.md; then
             python3 scripts/render.py --check
           fi
@@ -40,6 +42,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"

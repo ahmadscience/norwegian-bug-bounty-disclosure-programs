@@ -1,0 +1,59 @@
+# Kvalitetskontroll / Data review · 2026-12-14
+
+**Kort oppsummert** · Vi sammenlignet alle 25 oppføringer i originalen med denne utgaven. 24 har en direkte motpart. Den siste er et privat Visma-program med en arkivert kilde. Vi fant ingen bekreftelse på at det fortsatt drives separat. Denne utgaven har 67 andre oppføringer. Av 88 navngitte oppføringer er 76 registrert som aktive, 11 har usikker status og én er på pause. Tre anonyme oppføringer holdes utenfor disse tallene.
+
+**Summary** · We compared all 25 records in the original list with this edition. There are 24 direct matches and 67 additional records here. Of 88 named entries, 76 are listed as active, 11 have uncertain status and one is paused. Three anonymous records are counted separately. A working link alone cannot confirm a program’s terms, availability or eligibility.
+
+## Sammenligning / Comparison
+
+The comparison used [Roy Solberg’s data at baf7f37](https://github.com/roys/norske-bug-bounty-program/blob/baf7f372c8fc315ada830002eb80879c5eb4153e/programs.yaml) and [this fork before review](https://github.com/ahmadscience/norwegian-bug-bounty-disclosure-programs/blob/f200f3d/programs.yaml). We matched organization, unit, platform, visibility and type. For the three unnamed entries, we also used the launch month. Matching anonymous records cannot establish their identities.
+
+- **Visma** · The original lists a private program using an [archived page](https://web.archive.org/web/20221203065247/https://www.visma.com/trust-centre/security/vasp-vcdm/operations/bug-bounty-and-responsible-disclosure/). [Visma’s current page](https://www.visma.com/trust-centre/responsible-disclosure) documents public bounty and disclosure channels. We kept those two and left the separate private listing unconfirmed. The previous interview link returned 404, so we removed the unsupported public launch date.
+- **Firi and Sparebank 1** · The fork labels Firi’s source as `security.txt` and uses the bank’s www address. Both records correspond to entries in the original.
+- **Oda** · The current [contact file](https://oda.com/.well-known/security.txt) describes an invitation-only program on YesWeHack. The contribution example previously pointed to an older platform.
+
+## Kildekontroll / Selected source checks
+
+| Oppføring / Entry | Endring / Finding |
+|---|---|
+| PostNord | [Posten Bring](https://www.postenbring.no/om-oss/merkevarer) owns the Bring brand. We removed the association with [PostNord’s disclosure policy](https://vdp.postnord.com/). |
+| Helse Sør-Øst and Sykehuspartner | The [current policy](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf) covers both. It describes a letter of recognition and excludes monetary rewards. |
+| TIDAL and Kantega SSO | [Bugcrowd lists TIDAL as paused](https://bugcrowd.com/engagements/tidal-bugbounty). The platform gives start dates for both TIDAL and [Kantega SSO](https://bugcrowd.com/engagements/kantega). |
+| Rewards | [NBX](https://nbx.com/en/security) specifies bitcoin. [Whereby](https://whereby.com/information/security/vdp/) considers compensation individually. [AutoStore](https://www.autostoresystem.com/legal/vulnerability-disclosure-policy-responsible-research-guidelines) may give public credit but does not promise a Hall of Fame listing. |
+
+## Første kontroll / First pass
+
+The initial check of 216 distinct URLs returned 199 successful responses, 10 blocked or server error responses, two 404s, three TLS errors and two timeouts. After the first corrections, 201 of 215 URLs responded successfully. Eight returned access or server errors, and the six remaining failures belonged to entries marked uncertain. The strict check passes because it excludes known uncertain entries from its failure condition. We reviewed selected policies manually. We did not independently verify every reward, date or service covered.
+
+## Ny kontroll / Second pass · 2026-12-14
+
+Vi kontrollerte 14 usikre oppføringer og fem utløpte kontaktfiler. Tre kommuner inngikk i begge gruppene. Vi fant støtte for tre oppføringer i offisielle kilder. Alle fem kontaktfilene var fortsatt utløpt.
+
+We rechecked 14 uncertain entries and five expired files across 16 organizations. Three municipalities appear in both groups. The findings below supersede the first pass.
+
+### Bekreftede oppføringer / Confirmed entries
+
+- [Morgenbladet](https://www.morgenbladet.no/kontakt-oss) describes its bounty under “Sikkerhetsfeil og bug bounty”. Severity and report quality affect the reward. The page does not specify the form of payment.
+- [Kahoot’s Trust Center](https://trust.kahoot.com/higher-education-enterprise-customers/) confirms an ongoing Intigriti bounty program. We retained the existing private classification. The page does not specify access or payment terms. The [public disclosure policy](https://kahoot.com/disclosure-policy.txt) is separate.
+- [Gelato’s contact file](https://www.gelato.com/.well-known/security.txt) identifies a dedicated disclosure mailbox in a recently indexed copy. Direct automated access returned HTTP 403. The [Trust Centre](https://www.gelato.com/trust) also lists a general security contact.
+
+### Utløpte filer / Expired files
+
+| Virksomhet / Organization | Utløpt / Expired | Vurdering / Assessment |
+|---|---|---|
+| [Søndre Land](https://www.sondre-land.kommune.no/.well-known/security.txt) | 2024-01-31 | The [canonical copy](https://sondre-land.kommune.no/.well-known/security.txt) also expired. Contact unconfirmed. |
+| [Bergen](https://www.bergen.kommune.no/.well-known/security.txt) | 2024-10-24 | The policy is embedded in the expired file. Contact unconfirmed. |
+| [reMarkable](https://remarkable.com/.well-known/security.txt) | 2025-08-01 | The former support link redirects to the [policy address](https://support.remarkable.com/s/article/Vulnerability-Disclosure-Policy) listed in the file. |
+| [Vestland](https://www.vestlandfylke.no/.well-known/security.txt) | 2025-12-13 | The [county policy](https://www.vestlandfylke.no/security-policy) gives separate reporting instructions. |
+| [Ringerike](https://www.ringerike.kommune.no/.well-known/security.txt) | 2026-10-13 | No replacement security contact confirmed. |
+
+### Fortsatt usikre / Still uncertain
+
+In addition to the three municipalities above, eight entries remain uncertain.
+
+- [Jobreg](https://www.jobreg.no/security.php?lang=en) describes a disclosure policy and conditional public credit in an indexed copy. Repeated direct requests timed out.
+- [Bane NOR](https://www.banenor.no/.well-known/security.txt) returned an error message with HTTP 200. [Holtålen](https://holtalen.kommune.no/.well-known/security.txt) returned 404. [Trøndelag](https://trondelagfylke.no/.well-known/security.txt) returned 403.
+- Infront’s Oslo Market Solutions page had an expired TLS certificate. Yara’s certificate did not match the policy domain. We could not verify replacement policies.
+- The [Dagbladet](https://hackerone.com/dagbladet) and [Nettavisen Sport](https://hackerone.com/nettavisen_sport) listings did not establish current participation or terms.
+
+For future reviews, use the [contribution guide](CONTRIBUTING.md). Check the current policy before relying on a reporting address or reward.

@@ -18,20 +18,19 @@ Eksempel på en oppføring / Example entry:
 ```yaml
 - name: Oda
   url: https://oda.com
-  platform: intigriti
-  visibility: public
+  platform: yeswehack
+  visibility: private-known
   type: bug-bounty
-  program_url: https://app.intigriti.com/researcher/programs/oda/oda
   rewards: [money]
+  security_txt: https://oda.com/.well-known/security.txt
   launched: 2022-04
-  source: https://medium.com/oda-product-tech/oda-is-launching-our-bug-bounty-program-8e356d5ac0d3
-  source_name: Medium
-  comment: Valgfritt fritekstnotat, f.eks. et forbehold. / Optional free-text note, e.g. a caveat.
+  source: https://oda.com/.well-known/security.txt
+  source_name: security.txt
 ```
 
-Er et program stengt? Sett `status: closed` i stedet for å fjerne oppføringen.
+Bruk `status: paused` når plattformen oppgir at programmet er satt på pause. Er et program stengt? Sett `status: closed` i stedet for å fjerne oppføringen.
 
-Is a program closed? Set `status: closed` instead of removing the entry.
+Use `status: paused` when the platform lists a pause. Is a program closed? Set `status: closed` instead of removing the entry.
 
 Har du ikke lyst til å lage en pull request? [Opprett et issue](../../issues/new/choose) med lenke til programmet, så tar noen seg av resten.
 
@@ -50,10 +49,17 @@ Don't want to open a pull request? [Open an issue](../../issues/new/choose) with
 - Ikke legg til en virksomhet bare fordi du synes de *burde* hatt et program. De må faktisk ha en publisert kanal for rapportering.
   Don't add an organization just because you think they *should* have a program. They need an actual published reporting channel.
 
+## Kilder og status / Sources and status
+
+Oppgi minst én offentlig kilde i `program_url`, `security_txt` eller `source` for hver navngitte oppføring. Bruk helst virksomhetens egen policy. Sjekk at kilden støtter opplysninger om merkevare, dusør og lanseringsdato. Bruk `status: unknown` hvis rapporteringskanalen er usikker. Utelat identifiserende opplysninger og lenker for anonyme oppføringer.
+
+Provide at least one public reference in `program_url`, `security_txt` or `source` for every named entry. Prefer the organization’s own policy. Check that it supports the stated brand, reward and launch date. Use `status: unknown` when the reporting channel is uncertain. Omit identifying details and links from unnamed entries.
+
 ## Forhåndsvise lokalt / Preview locally
 
 ```sh
-pip install pyyaml
+python3 -m pip install pyyaml
+python3 -m unittest discover -s tests
 python3 scripts/render.py
 ```
 
