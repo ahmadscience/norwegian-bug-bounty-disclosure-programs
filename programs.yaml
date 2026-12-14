@@ -21,7 +21,7 @@
 #               contact-only = ingen policyside, bare en security.txt eller sikkerhetskontakt.
 #               contact-only = no policy page, just a security.txt or a security contact.
 #   program_url Valgfritt. Lenke til programmet. / Optional. Link to the program.
-#   rewards     Liste av / list of: money | hall-of-fame | swag. Tom liste = ingen dusør. / Empty list = no reward.
+#   rewards     Liste av / list of: money | hall-of-fame | swag. Tom liste = ingen dusør oppført. / Empty list = no reward listed.
 #   launched    Valgfritt. ÅÅÅÅ eller ÅÅÅÅ-MM, eller "<= ÅÅÅÅ" hvis bare en øvre grense er kjent.
 #               Optional. YYYY or YYYY-MM, or "<= YYYY" if only an upper bound is known.
 #   source      Valgfritt. Lenke som dokumenterer programmet. / Optional. Link documenting the program.
@@ -29,8 +29,8 @@
 #   security_txt Valgfritt. Lenke til selskapets security.txt. / Optional. Link to the company's security.txt.
 #   comment     Valgfritt. Kort fritekstnotat, f.eks. forbehold eller kontekst.
 #               Optional. Short free-text note, e.g. a caveat or context.
-#   status      Valgfritt. active (standard) | unknown | closed
-#               Optional. active (default) | unknown | closed
+#   status      Valgfritt. active (standard) | unknown | paused | closed
+#               Optional. active (default) | unknown | paused | closed
 
 - name: Ardoq
   url: https://ardoq.com
@@ -67,6 +67,8 @@
   url: https://jobreg.no
   platform: none
   visibility: public
+  status: unknown
+  comment: Kunne ikke nå policysiden i desember 2026. / The policy page timed out in December 2026.
   type: rdp
   program_url: https://www.jobreg.no/security.php
   rewards: [hall-of-fame]
@@ -80,6 +82,7 @@
   security_txt: https://kahoot.com/.well-known/security.txt
   source: https://intigriti.com/companies
   source_name: Intigriti
+  status: unknown
   comment: Kilden er Intigritis generelle kundeliste, ikke en programside. / Source is Intigriti's general customer list, not a program page.
 
 - name: Kahoot
@@ -111,7 +114,7 @@
   program_url: https://www.morgenbladet.no/kontakt-oss
   rewards: [money]
   status: unknown
-  comment: Fant ingen egen policyside, lenken går til kontaktsiden. Bekreft før du tester. / No dedicated policy page found, link goes to the contact page. Verify before testing.
+  comment: Lenken går til en kontaktside. Dusør er ikke bekreftet. / The link leads to a contact page. A bounty could not be confirmed.
 
 - name: NBX
   url: https://nbx.com
@@ -123,6 +126,7 @@
   security_txt: https://app.nbx.com/.well-known/security.txt
   source: https://nbx.com/en/security
   source_name: NBX
+  comment: Dusør utbetales i bitcoin. / Rewards are paid in bitcoin.
 
 - name: NRK
   url: https://nrk.no
@@ -236,10 +240,8 @@
   type: bug-bounty
   program_url: https://app.intigriti.com/researcher/programs/visma/visma
   rewards: [money]
-  launched: 2021-01
-  source: https://www.intigriti.com/blog/customer-stories/vismas-bug-bounty-program-manager-speaks-to-intigriti-about-the-practice-of-running-a-successful-program
-  source_name: Intigriti
-  comment: Startet som privat program, offentlig siden januar 2021. / Started as a private program, public since January 2021.
+  source: https://www.visma.com/trust-centre/responsible-disclosure
+  source_name: Visma
 
 - name: Visma
   url: https://visma.no
@@ -311,6 +313,7 @@
   visibility: public
   type: contact-only
   rewards: []
+  comment: Kontakt oppgitt som fritekst. / Contact provided as plain text.
   security_txt: https://www.kongsberg.com/.well-known/security.txt
 
 - name: Nordea
@@ -396,11 +399,9 @@
 
 - name: PostNord
   url: https://www.postnord.com
-  unit: Bring
-  unit_url: https://www.bring.no
-  platform: none
+  platform: yeswehack
   visibility: public
-  type: rdp
+  type: vdp
   program_url: https://vdp.postnord.com/
   rewards: [hall-of-fame]
   security_txt: https://www.postnord.com/.well-known/security.txt
@@ -442,13 +443,16 @@
   rewards: []
   security_txt: https://www.telenor.no/.well-known/security.txt
 
-- name: Tidal
+- name: TIDAL
   url: https://tidal.com
   platform: bugcrowd
   visibility: public
   type: bug-bounty
   program_url: https://bugcrowd.com/engagements/tidal-bugbounty
   rewards: [money]
+  launched: 2022-07
+  status: paused
+  comment: Bugcrowd har satt programmet på pause. / Bugcrowd lists the program as paused.
   security_txt: https://tidal.com/.well-known/security.txt
 
 - name: TV 2
@@ -484,6 +488,8 @@
   url: https://www.banenor.no
   platform: none
   visibility: public
+  status: unknown
+  comment: Ingen kontaktopplysninger i svaret i desember 2026. / No contact details returned in December 2026.
   type: contact-only
   rewards: []
   security_txt: https://www.banenor.no/.well-known/security.txt
@@ -554,10 +560,11 @@
   url: https://www.bergen.kommune.no
   platform: none
   visibility: public
+  status: unknown
   type: rdp
   rewards: []
   security_txt: https://www.bergen.kommune.no/.well-known/security.txt
-  comment: 'Kontakt: itsikkerhet@bergen.kommune.no. Ber om varsel før aktiv testing. / Contact: itsikkerhet@bergen.kommune.no. Asks for advance notice before active testing.'
+  comment: Utløpt security.txt. Kontroller kontaktinformasjonen hos virksomheten. / Expired security.txt. Confirm contact details with the organization.
 
 - name: Danske Bank
   url: https://danskebank.com
@@ -581,10 +588,12 @@
   url: https://helse-sorost.no
   platform: none
   visibility: public
-  type: contact-only
+  type: rdp
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
   rewards: []
   security_txt: https://helse-sorost.no/.well-known/security.txt
-  comment: Håndteres av Sykehuspartner. / Handled by Sykehuspartner.
+  comment: Samme policy som Sykehuspartner. / Same policy as Sykehuspartner.
 
 - name: Holtålen kommune
   url: https://holtalen.kommune.no
@@ -648,8 +657,10 @@
   url: https://www.ringerike.kommune.no
   platform: none
   visibility: public
+  status: unknown
   type: contact-only
   rewards: []
+  comment: Utløpt security.txt. Kontroller kontaktinformasjonen hos virksomheten. / Expired security.txt. Confirm contact details with the organization.
   security_txt: https://www.ringerike.kommune.no/.well-known/security.txt
 
 - name: Statens vegvesen
@@ -672,8 +683,10 @@
   url: https://www.sondre-land.kommune.no
   platform: none
   visibility: public
+  status: unknown
   type: contact-only
   rewards: []
+  comment: Utløpt security.txt. Kontroller kontaktinformasjonen hos virksomheten. / Expired security.txt. Confirm contact details with the organization.
   security_txt: https://www.sondre-land.kommune.no/.well-known/security.txt
 
 - name: Sykehuspartner
@@ -683,8 +696,8 @@
   type: rdp
   rewards: []
   security_txt: https://www.sykehuspartner.no/.well-known/security.txt
-  status: unknown
-  comment: Felles helse-IT-drift for Helse Sør-Øst. Policysiden er borte, security.txt virker fortsatt. / Shared health-IT operations for Helse Sør-Øst. The policy page is gone, security.txt still works.
+  program_url: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  comment: Felles policy for Helse Sør-Øst. Takkebrev, ingen pengedusør. / Shared policy for Helse Sør-Øst. Letter of recognition, no cash reward.
 
 - name: Tryg Forsikring
   url: https://www.tryg.no
@@ -713,6 +726,7 @@
   type: vdp
   program_url: https://hackerone.com/dagbladet
   rewards: []
+  status: unknown
   comment: Generisk HackerOne-oppføring, scope og vilkår er uklare. / Generic HackerOne listing, scope and terms are unclear.
 
 - name: DN
@@ -737,10 +751,11 @@
   url: https://www.gelato.com
   platform: none
   visibility: public
+  status: unknown
+  comment: Automatisk kontroll ble blokkert. / Automated verification was blocked.
   type: contact-only
   rewards: []
   security_txt: https://www.gelato.com/.well-known/security.txt
-  comment: Oslo-grunnlagt print-on-demand-selskap. / Oslo-founded print-on-demand company.
 
 - name: Kantega
   url: https://www.kantega.no
@@ -750,6 +765,7 @@
   type: bug-bounty
   program_url: https://bugcrowd.com/engagements/kantega
   rewards: [money]
+  launched: 2020-09
   security_txt: https://www.kantega.no/.well-known/security.txt
   comment: Dekker SSO-produktet, ikke nødvendigvis hele kantega.no. / Covers the SSO product, not necessarily all of kantega.no.
 
@@ -761,7 +777,8 @@
   type: vdp
   program_url: https://hackerone.com/nettavisen_sport
   rewards: []
-  comment: Dekker trolig kun Sport-seksjonen. / Likely covers only the Sport section.
+  status: unknown
+  comment: Programvilkår og omfang er ikke bekreftet. / Program terms and scope are unconfirmed.
 
 - name: Telia
   url: https://www.telia.no
@@ -780,7 +797,7 @@
   program_url: https://support.remarkable.com/hc/en-us/articles/5068888862621-Vulnerability-Disclosure-Policy
   rewards: [hall-of-fame]
   security_txt: https://remarkable.com/.well-known/security.txt
-  comment: Oslo-basert nettbrettprodusent. / Oslo-based tablet maker.
+  comment: Utløpt security.txt. Se policysiden. / Expired security.txt. Refer to the policy page.
 
 - platform: intigriti
   visibility: undisclosed
@@ -806,8 +823,8 @@
   visibility: public
   type: rdp
   program_url: https://www.autostoresystem.com/legal/vulnerability-disclosure-policy-responsible-research-guidelines
-  rewards: [hall-of-fame]
-  comment: Ingen dusør. Produktene styrer fysiske roboter, test forsiktig. / No bounty. Products control physical robots, test with care.
+  rewards: []
+  comment: Ingen dusør. Offentlig anerkjennelse vurderes individuelt. / No bounty. Public credit is discretionary.
 
 - name: Kartverket
   url: https://www.kartverket.no
@@ -859,6 +876,8 @@
   url: https://www.trondelagfylke.no
   platform: none
   visibility: public
+  status: unknown
+  comment: Automatisk kontroll ble blokkert. / Automated verification was blocked.
   type: contact-only
   rewards: []
   security_txt: https://trondelagfylke.no/.well-known/security.txt
@@ -870,7 +889,8 @@
   type: rdp
   program_url: https://www.vestlandfylke.no/security-policy
   rewards: []
-  security_txt: https://vestlandfylke.no/.well-known/security.txt
+  comment: Utløpt security.txt. Se policysiden. / Expired security.txt. Refer to the policy page.
+  security_txt: https://www.vestlandfylke.no/.well-known/security.txt
 
 - name: Voss herad
   url: https://voss.herad.no
@@ -886,5 +906,6 @@
   platform: none
   visibility: public
   type: vdp
-  program_url: https://whereby.com/information/vdp/
+  program_url: https://whereby.com/information/security/vdp/
   rewards: [hall-of-fame]
+  comment: Eventuell kompensasjon vurderes individuelt. / Compensation is discretionary.

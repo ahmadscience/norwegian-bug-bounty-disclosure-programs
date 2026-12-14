@@ -40,6 +40,7 @@ MONTHS = ["Jan.", "Feb.", "Mar.", "Apr.", "Mai", "Jun.", "Jul.", "Aug.", "Sep.",
 STATUS = {
     "active": None,
     "unknown": ("⚠️", "Usikker status / Unknown status"),
+    "paused": ("⏸️", "På pause / Paused"),
     "closed": ("🔴", "Stengt / Closed"),
 }
 SECTIONS = [
@@ -51,12 +52,11 @@ SECTIONS = [
      lambda p: p["type"] == "bug-bounty" and p["visibility"] == "private-known"),
     ("📨 Responsible disclosure / VDP", None,
      lambda p: p["type"] in ("rdp", "vdp")),
-    ("📇 Kun security.txt / kontakt, uten egen policyside / security.txt or contact only, no dedicated policy page",
-     "Ingen bug bounty eller formell policyside, men det finnes en kjent kanal for å rapportere sårbarheter. "
-     "/ No bug bounty or formal policy page, but there is a known channel for reporting vulnerabilities.",
+    ("📇 Kun kontaktinformasjon / Contact details only",
+     "Her er det bare oppført en rapporteringskanal. / Only a reporting channel is documented here.",
      lambda p: p["type"] == "contact-only"),
 ]
-LAUNCHED_RE = re.compile(r"^(<= )?\d{4}(-\d{2})?$")
+LAUNCHED_RE = re.compile(r"^(<= )?\d{4}(-(0[1-9]|1[0-2]))?$")
 TEXT_FIELDS = ("name", "unit", "source_name", "comment")
 URL_FIELDS = ("url", "unit_url", "program_url", "source", "security_txt")
 UNSAFE_TEXT_RE = re.compile(r"[|\[\]<>()`\\\n\r]")
@@ -68,12 +68,26 @@ def fail(index, msg):
     sys.exit(f"programs.yaml entry {index + 1}: {msg}")
 
 
+class ProgramLoader(yaml.SafeLoader):
+    """Reject repeated fields instead of silently keeping the last value."""
+
+    def construct_mapping(self, node, deep=False):
+        mapping = super().construct_mapping(node, deep=deep)
+        if len(mapping) != len(node.value):
+            sys.exit(f"programs.yaml: duplicate field in mapping at line {node.start_mark.line + 1}")
+        return mapping
+
+
 def validate(programs):
     if not isinstance(programs, list):
         sys.exit("programs.yaml must be a list")
+    allowed = TEXT_FIELDS + URL_FIELDS + ("platform", "visibility", "type", "rewards", "launched", "status")
     for i, p in enumerate(programs):
         if not isinstance(p, dict):
             fail(i, "must be a mapping")
+        for key in p:
+            if key not in allowed:
+                fail(i, f"unknown field '{key}'")
         for key in ("platform", "visibility", "type", "rewards"):
             if key not in p:
                 fail(i, f"missing '{key}'")
@@ -85,23 +99,30 @@ def validate(programs):
                 fail(i, f"'{key}' must be a plain https:// URL")
         if not isinstance(p["rewards"], list):
             fail(i, "'rewards' must be a list (may be empty)")
-        if p["platform"] not in PLATFORMS:
+        if not isinstance(p["platform"], str) or p["platform"] not in PLATFORMS:
             fail(i, f"unknown platform '{p['platform']}'")
         if p["visibility"] not in VISIBILITY:
             fail(i, f"unknown visibility '{p['visibility']}'")
         if p["type"] not in TYPES:
             fail(i, f"unknown type '{p['type']}'")
         for r in p["rewards"]:
-            if r not in REWARDS:
+            if not isinstance(r, str) or r not in REWARDS:
                 fail(i, f"unknown reward '{r}'")
+        if len(set(p["rewards"])) != len(p["rewards"]):
+            fail(i, "duplicate reward")
+        for field, required in (("unit_url", "unit"), ("source_name", "source")):
+            if field in p and required not in p:
+                fail(i, f"'{field}' requires '{required}'")
         if p["visibility"] == "undisclosed":
-            if "name" in p:
-                fail(i, "undisclosed programs must not have a name")
+            if p["type"] != "bug-bounty" or any(k in p for k in TEXT_FIELDS + URL_FIELDS):
+                fail(i, "undisclosed entries must be anonymous bug bounties without text or links")
         elif "name" not in p or "url" not in p:
             fail(i, "missing 'name' or 'url'")
+        elif not any(k in p for k in ("program_url", "security_txt", "source")):
+            fail(i, "provide a program_url, security_txt or source")
         if "launched" in p and not LAUNCHED_RE.match(str(p["launched"])):
             fail(i, f"bad 'launched' value '{p['launched']}' (use YYYY, YYYY-MM or '<= YYYY')")
-        if p.get("status", "active") not in STATUS:
+        if not isinstance(p.get("status", "active"), str) or p.get("status", "active") not in STATUS:
             fail(i, f"unknown status '{p['status']}'")
         if "money" in p["rewards"] and p["type"] != "bug-bounty":
             fail(i, "'money' reward requires type 'bug-bounty'")
@@ -145,18 +166,20 @@ def company(p):
 
 
 def platform_program(p):
-    """Platform name (or 'Eget program / Self-hosted' when self-hosted), linked to the program
-    page when known."""
+    """Link to the reporting page when known."""
+    if p["type"] == "contact-only":
+        return link("Kontakt / Contact", p["program_url"]) if "program_url" in p else "-"
     meta = PLATFORMS[p["platform"]]
     url = p.get("program_url")
-    text = meta[0] if meta else "Eget program / Self-hosted"
+    text = meta[0] if meta else ("Direkte / Direct" if url else "-")
     return link(text, url) if url else text
 
 
 def rewards(p):
     if not p["rewards"]:
         return "-"
-    return " ".join(f'<span title="{title}">{emoji}</span>' for emoji, title in (REWARDS[r] for r in p["rewards"]))
+    icons = " ".join(f'<span title="{title}">{emoji}</span>' for emoji, title in (REWARDS[r] for r in p["rewards"]))
+    return icons + " ?" if p.get("status") == "unknown" else icons
 
 
 def month_year(value):
@@ -194,8 +217,8 @@ def sort_key(p):
 
 
 COLUMNS = [
-    ("Firma / Company", company),
-    ("Plattform / program / Platform / program", platform_program),
+    ("Virksomhet / Organization", company),
+    ("Rapportering / Reporting", platform_program),
     ("Dusør / Reward", rewards),
     ("security.txt", security_txt),
     ("Kommentar / Comment", comment),
@@ -231,23 +254,23 @@ def last_updated():
 
 def undisclosed_note(programs):
     n = len(programs)
-    noun_no = "norsk privat program" if n == 1 else "norske private programmer"
-    noun_en = "private Norwegian program" if n == 1 else "private Norwegian programs"
-    return (f"**I tillegg kjenner man til minst {n} {noun_no} hvor selskapet ikke kan oppgis. "
-            f"/ In addition, at least {n} {noun_en} are known to exist where the company cannot be named.**")
+    return (f"Private oppføringer uten navn i datagrunnlaget / Unnamed private entries in the dataset: {n}. "
+            "Status kan ikke bekreftes offentlig. / Status cannot be verified publicly.")
 
 
 def render(programs):
-    active = [p for p in programs if p.get("status", "active") != "closed"]
+    named = [p for p in programs if p["visibility"] != "undisclosed"]
+    active = [p for p in named if p.get("status", "active") == "active"]
+    unknown = sum(p.get("status") == "unknown" for p in named)
+    paused = sum(p.get("status") == "paused" for p in named)
+    closed = sum(p.get("status") == "closed" for p in named)
     public_money = [p for p in active if SECTIONS[0][2](p) and "money" in p["rewards"]]
-    undisclosed = [p for p in active if p["visibility"] == "undisclosed"]
-    named = len(active) - len(undisclosed)
-    stats = f"**{named} aktive program / active programs"
-    if undisclosed:
-        stats += f" (+ {len(undisclosed)} uten navn / unnamed)"
-    stats += (" · "
-             f"{len(public_money)} offentlige bug bounty-program med pengedusør / "
-             f"public bug bounty programs with a cash reward")
+    undisclosed = [p for p in programs if p["visibility"] == "undisclosed" and p.get("status") != "closed"]
+    stats = (f"**{len(named)} navngitte oppføringer / named entries"
+             f" · {len(active)} registrert som aktive / listed as active"
+             f" · {unknown} med usikker status / status unknown"
+             f" · {paused} på pause / paused · {closed} stengt / closed"
+             f" · {len(public_money)} aktive offentlige program med pengedusør / active public programs with monetary rewards")
     updated = last_updated()
     if updated:
         stats += f" · sist oppdatert / last updated {updated}"
@@ -265,14 +288,15 @@ def render(programs):
         if match is SECTIONS[1][2] and undisclosed:
             parts.append(undisclosed_note(undisclosed))
     parts.append("Dusør / Reward: 💰 penger / money · 🏆 hall of fame · 👕 swag. "
-                 "⚠️ = usikker status / unknown status · 🔴 = stengt / closed.")
+                 "⚠️ = usikker status / unknown status · ⏸️ = på pause / paused · 🔴 = stengt / closed.")
     return "\n\n".join(parts)
 
 
 def hall_of_fame(programs):
     """Bullet list of active programs that credit researchers publicly."""
     rows = sorted(
-        (p for p in programs if "hall-of-fame" in p["rewards"] and p.get("status", "active") != "closed"),
+        (p for p in programs if p["visibility"] != "undisclosed" and "hall-of-fame" in p["rewards"]
+         and p.get("status", "active") == "active"),
         key=sort_key,
     )
     lines = []
@@ -291,7 +315,7 @@ def replace_between(text, start, end, body):
 
 
 def main():
-    programs = yaml.safe_load(DATA.read_text(encoding="utf-8"))
+    programs = yaml.load(DATA.read_text(encoding="utf-8"), Loader=ProgramLoader)
     validate(programs)
     if "--validate" in sys.argv:
         print(f"programs.yaml is valid ({len(programs)} programs)")
