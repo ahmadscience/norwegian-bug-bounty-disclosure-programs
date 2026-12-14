@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate programs.yaml and render the bilingual (NO/EN) tables and the Hall of
+"""Validate programs.yaml and render the Norwegian tables and the Hall of
 Fame list into README.md between markers.
 
 Usage: render.py [--validate | --check]
@@ -44,16 +44,13 @@ STATUS = {
     "closed": ("🔴", "Stengt / Closed"),
 }
 SECTIONS = [
-    ("💰 Offentlige bug bounty-program / Public bug bounty programs", None,
+    ("Offentlige programmer", None,
      lambda p: p["type"] == "bug-bounty" and p["visibility"] == "public"),
-    ("🔒 Private bug bounty-program / Private bug bounty programs",
-     "Private program krever invitasjon fra plattformen eller selskapet, men det er offentlig kjent at de finnes. "
-     "/ Private programs require an invite from the platform or company, but are publicly known to exist.",
+    ("Private programmer", "Deltakelse krever invitasjon fra virksomheten eller plattformen.",
      lambda p: p["type"] == "bug-bounty" and p["visibility"] == "private-known"),
-    ("📨 Responsible disclosure / VDP", None,
+    ("Ansvarlig rapportering", "Her finner du retningslinjer for å melde fra om sårbarheter (VDP og RDP).",
      lambda p: p["type"] in ("rdp", "vdp")),
-    ("📇 Kun kontaktinformasjon / Contact details only",
-     "Her er det bare oppført en rapporteringskanal. / Only a reporting channel is documented here.",
+    ("Kun kontaktinformasjon", "Her har vi bare dokumentert en kontaktkanal.",
      lambda p: p["type"] == "contact-only"),
 ]
 LAUNCHED_RE = re.compile(r"^(<= )?\d{4}(-(0[1-9]|1[0-2]))?$")
@@ -61,7 +58,7 @@ TEXT_FIELDS = ("name", "unit", "source_name", "comment")
 URL_FIELDS = ("url", "unit_url", "program_url", "source", "security_txt")
 UNSAFE_TEXT_RE = re.compile(r"[|\[\]<>()`\\\n\r]")
 URL_RE = re.compile(r"^https://[^\s|<>()\[\]`\\]+$")
-UPDATED_RE = re.compile(r" · sist oppdatert / last updated \d{4}-\d{2}-\d{2}")
+UPDATED_RE = re.compile(r" · Sist oppdatert \d{4}-\d{2}-\d{2}")
 
 
 def fail(index, msg):
@@ -167,17 +164,20 @@ def company(p):
 
 def platform_program(p):
     """Link to the reporting page when known."""
-    if p["type"] == "contact-only":
-        return link("Kontakt / Contact", p["program_url"]) if "program_url" in p else "-"
     meta = PLATFORMS[p["platform"]]
     url = p.get("program_url")
-    text = meta[0] if meta else ("Direkte / Direct" if url else "-")
-    return link(text, url) if url else text
+    label = "Kontakt" if p["type"] == "contact-only" else "Retningslinjer"
+    links = []
+    if meta or url:
+        links.append(link(meta[0] if meta else label, url))
+    if p.get("security_txt") and p["security_txt"] != url:
+        links.append(link("security.txt", p["security_txt"]))
+    return "<br>".join(links) or "–"
 
 
 def rewards(p):
     if not p["rewards"]:
-        return "Ikke oppgitt / Unspecified" if p["type"] == "bug-bounty" else "-"
+        return "Ukjent" if p["type"] == "bug-bounty" else "–"
     icons = " ".join(f'<span title="{title}">{emoji}</span>' for emoji, title in (REWARDS[r] for r in p["rewards"]))
     return icons + " ?" if p.get("status") == "unknown" else icons
 
@@ -192,24 +192,16 @@ def month_year(value):
     return prefix + value
 
 
-def launched(p):
-    value = str(p.get("launched", "")).strip()
-    return month_year(value) if value else "?"
-
-
-def security_txt(p):
-    url = p.get("security_txt")
-    return link("security.txt", url) if url else "-"
-
-
-def comment(p):
-    return p.get("comment", "-")
-
-
-def source(p):
-    if "source" not in p:
-        return "-"
-    return link(p.get("source_name", "Kilde / Source"), p["source"])
+def details(p):
+    # The data retains English translations after the Norwegian note.
+    note = p.get("comment", "").partition(" / ")[0].strip()
+    extra = []
+    if "launched" in p:
+        date = month_year(str(p["launched"])).lower().replace("<= ", "senest ")
+        extra.append(f"Lansert {date}")
+    if "source" in p and p["source"] not in (p.get("program_url"), p.get("security_txt")):
+        extra.append(link(p.get("source_name", "Kilde"), p["source"]))
+    return "<br>".join(filter(None, (note, " · ".join(extra)))) or "–"
 
 
 def sort_key(p):
@@ -217,26 +209,20 @@ def sort_key(p):
 
 
 COLUMNS = [
-    ("Virksomhet / Organization", company),
-    ("Rapportering / Reporting", platform_program),
-    ("Dusør / Reward", rewards),
-    ("security.txt", security_txt),
-    ("Kommentar / Comment", comment),
-    ("Lansert / Launched", launched),
-    ("Kilde / Source", source),
+    ("Virksomhet", company),
+    ("Rapportering", platform_program),
+    ("Dusør", rewards),
+    ("Merknad og kilde", details),
 ]
 
 
-def render_table(programs, with_source, with_comment):
-    columns = [c for c in COLUMNS if
-               (with_source or c[0] != "Kilde / Source") and
-               (with_comment or c[0] != "Kommentar / Comment")]
+def render_table(programs):
     lines = [
-        "|" + "|".join(name for name, _ in columns) + "|",
-        "|" + "|".join("---" for _ in columns) + "|",
+        "|" + "|".join(name for name, _ in COLUMNS) + "|",
+        "|" + "|".join("---" for _ in COLUMNS) + "|",
     ]
     for p in sorted(programs, key=sort_key):
-        lines.append("|" + "|".join(cell(p) for _, cell in columns) + "|")
+        lines.append("|" + "|".join(cell(p) for _, cell in COLUMNS) + "|")
     return "\n".join(lines)
 
 
@@ -254,8 +240,7 @@ def last_updated():
 
 def undisclosed_note(programs):
     n = len(programs)
-    return (f"Private oppføringer uten navn i datagrunnlaget / Unnamed private entries in the dataset: {n}. "
-            "Status kan ikke bekreftes offentlig. / Status cannot be verified publicly.")
+    return f"I tillegg er {n} private oppføringer uten navn utelatt fra tabellen og statistikken."
 
 
 def render(programs):
@@ -266,29 +251,24 @@ def render(programs):
     closed = sum(p.get("status") == "closed" for p in named)
     public_money = [p for p in active if SECTIONS[0][2](p) and "money" in p["rewards"]]
     undisclosed = [p for p in programs if p["visibility"] == "undisclosed" and p.get("status") != "closed"]
-    stats = (f"**{len(named)} navngitte oppføringer / named entries"
-             f" · {len(active)} registrert som aktive / listed as active"
-             f" · {unknown} med usikker status / status unknown"
-             f" · {paused} på pause / paused · {closed} stengt / closed"
-             f" · {len(public_money)} aktive offentlige program med pengedusør / active public programs with monetary rewards")
+    stats = (f"**{len(named)} navngitte oppføringer** · {len(active)} aktive"
+             f" · {unknown} med usikker status · {paused} på pause")
+    if closed:
+        stats += f" · {closed} stengt"
     updated = last_updated()
     if updated:
-        stats += f" · sist oppdatert / last updated {updated}"
-    stats += "**"
-    parts = [stats]
+        stats += f" · Sist oppdatert {updated}"
+    parts = [stats, "💰 Pengedusør · 🏆 Offentlig anerkjennelse · 👕 Profilartikler · ⚠️ Usikker status · ⏸️ På pause"
+             + (" · 🔴 Stengt" if closed else "")]
     for title, intro, match in SECTIONS:
         rows = [p for p in programs if match(p)]
         if rows:
-            table = render_table(
-                rows,
-                with_source=any("source" in p for p in rows),
-                with_comment=any("comment" in p for p in rows),
-            )
-            parts.append(f"### {title}\n\n" + (f"{intro}\n\n" if intro else "") + table)
+            table = render_table(rows)
+            if match is SECTIONS[0][2]:
+                intro = f"Aktive programmer med pengedusør · **{len(public_money)}**"
+            parts.append(f"## {title}\n\n" + (f"{intro}\n\n" if intro else "") + table)
         if match is SECTIONS[1][2] and undisclosed:
             parts.append(undisclosed_note(undisclosed))
-    parts.append("Dusør / Reward: 💰 penger / money · 🏆 hall of fame · 👕 swag. "
-                 "⚠️ = usikker status / unknown status · ⏸️ = på pause / paused · 🔴 = stengt / closed.")
     return "\n\n".join(parts)
 
 

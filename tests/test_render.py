@@ -14,13 +14,14 @@ class DirectoryTests(unittest.TestCase):
         rows = [self.entry, dict(self.entry, name="Uncertain", status="unknown"),
                 dict(self.entry, name="Paused", status="paused"),
                 dict(self.entry, name="Former", status="closed")]
-        summary = render.render(rows).splitlines()[0]
+        directory = render.render(rows)
+        summary = directory.splitlines()[0]
         self.assertIn("4 navngitte", summary)
         self.assertIn("1 på pause", summary)
         self.assertIn("1 stengt", summary)
-        self.assertIn("1 registrert som aktive", summary)
+        self.assertIn("1 aktive", summary)
         self.assertIn("1 med usikker status", summary)
-        self.assertIn("1 aktive offentlige", summary)
+        self.assertIn("Aktive programmer med pengedusør · **1**", directory)
         self.assertEqual(render.hall_of_fame(rows), "- [Example](https://example.org/report)")
 
     def test_anonymous_entries_never_render_as_named(self):
@@ -33,6 +34,23 @@ class DirectoryTests(unittest.TestCase):
             with self.subTest(extra=extra), self.assertRaises(SystemExit):
                 render.validate([dict(row, **extra)])
 
+    def test_compact_table_preserves_references_and_norwegian_notes(self):
+        row = dict(self.entry, comment="Norsk tekst / English text", launched="<= 2020",
+                   security_txt="https://example.org/security.txt", source="https://example.org/news")
+        table = render.render_table([row])
+        self.assertTrue(all(line.count("|") == 5 for line in table.splitlines()))
+        self.assertIn("Norsk tekst", table)
+        self.assertNotIn("English text", table)
+        self.assertIn("Lansert senest 2020", table)
+        for field in ("url", "program_url", "security_txt", "source"):
+            self.assertIn(f"({row[field]})", table)
+
+    def test_same_link_appears_only_once_in_reporting_and_notes(self):
+        row = dict(self.entry, source=self.entry["program_url"], comment="Bare norsk")
+        table = render.render_table([row])
+        self.assertEqual(table.count(row["program_url"]), 1)
+        self.assertIn("Bare norsk", table)
+
     def test_invalid_fields(self):
         for extra in (dict(launched="2026-00"), dict(launched="2026-13"), dict(stauts="unknown"),
                       dict(rewards=["money", "money"]), dict(source_name="Missing")):
@@ -42,8 +60,8 @@ class DirectoryTests(unittest.TestCase):
     def test_unspecified_bounty_does_not_imply_cash(self):
         row = dict(self.entry, rewards=[])
         render.validate([row])
-        self.assertIn("Unspecified", render.rewards(row))
-        self.assertIn("0 aktive offentlige", render.render([row]))
+        self.assertIn("Ukjent", render.rewards(row))
+        self.assertIn("Aktive programmer med pengedusør · **0**", render.render([row]))
 
     def test_missing_reference(self):
         row = self.entry.copy()
@@ -56,4 +74,4 @@ class DirectoryTests(unittest.TestCase):
             yaml.load("- status: unknown\n  status: active", Loader=render.ProgramLoader)
 
     def test_contact_only_has_no_implied_program(self):
-        self.assertEqual(render.platform_program({"type": "contact-only"}), "-")
+        self.assertEqual(render.platform_program({"type": "contact-only", "platform": "none"}), "–")
