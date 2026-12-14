@@ -55,6 +55,10 @@ Oppgi minst én offentlig kilde i `program_url`, `security_txt` eller `source` f
 
 Provide at least one public reference in `program_url`, `security_txt` or `source` for every named entry. Prefer the organization’s own policy. Check that it supports the stated brand, reward and launch date. Use `status: unknown` when the reporting channel is uncertain. Omit identifying details and links from unnamed entries.
 
+Skriv merknader på norsk først. Du kan legge til en engelsk oversettelse etter ` / `. Tabellen viser bare den norske delen.
+
+Write notes in Norwegian first. An optional English translation can follow ` / `. The README table displays only the Norwegian part.
+
 ## Forhåndsvise lokalt / Preview locally
 
 ```sh
