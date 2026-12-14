@@ -1,8 +1,16 @@
 # Kvalitetskontroll / Data review · 2026-12-14
 
-**Kort oppsummert** · Vi sammenlignet alle 25 oppføringer i originalen med denne utgaven. 24 har en direkte motpart. Den siste er et privat Visma-program med en arkivert kilde. Vi fant ingen bekreftelse på at det fortsatt drives separat. Denne utgaven har 67 andre oppføringer. Av 88 navngitte oppføringer er 76 registrert som aktive, 11 har usikker status og én er på pause. Tre anonyme oppføringer holdes utenfor disse tallene.
+**Kort oppsummert** · Vi sammenlignet alle 25 oppføringer i originalen med denne utgaven. 24 har en direkte motpart. Den siste er et privat Visma-program med en arkivert kilde. Vi fant ingen bekreftelse på at det fortsatt drives separat. Denne utgaven har 82 andre oppføringer. Av 103 navngitte oppføringer er 91 registrert som aktive, 11 har usikker status og én er på pause. Tre anonyme oppføringer holdes utenfor disse tallene.
 
-**Summary** · We compared all 25 records in the original list with this edition. There are 24 direct matches and 67 additional records here. Of 88 named entries, 76 are listed as active, 11 have uncertain status and one is paused. Three anonymous records are counted separately. A working link alone cannot confirm a program’s terms, availability or eligibility.
+**Summary** · We compared all 25 records in the original list with this edition. There are 24 direct matches and 82 additional records here. Of 103 named entries, 91 are listed as active, 11 have uncertain status and one is paused. Three anonymous records are counted separately. A working link alone cannot confirm a program’s terms, availability or eligibility.
+
+## Nye kilder · 14. desember 2026
+
+Vi la til 15 oppføringer etter å ha lest virksomhetenes egne retningslinjer. [Xplora Technologies](https://static.myxplora.com/vdp/) kan gi pengedusør. De øvrige 14 beskriver hvordan man rapporterer sårbarheter. [Nettskjema](https://www.uio.no/tjenester/it/adm-app/nettskjema/mer-om/informasjonssikkerhet/responsible-disclosure.html) har egne vilkår og står derfor separat fra UiO-CERT.
+
+[Gi Effektivt](https://gieffektivt.no/responsible-disclosure) og [ITX Norge](https://itxuc.com/vulnerability-disclosure-policy/) har egne lister over bidragsytere. [SAS](https://www.sasgroup.net/contact/vulnerability-disclosure-policy/) omtaler en mulig fremtidig liste. Vi fjernet derfor SAS fra Hall of Fame og oppdaterte rapporteringslenken i tråd med [selskapets kontaktfil](https://www.flysas.com/.well-known/security.txt).
+
+Kildene er lenket i [oversikten](README.md). Utvalget omfatter også tjenester med egne norske retningslinjer. Vi har ikke kartlagt alle norske virksomheter.
 
 ## Sammenligning / Comparison
 
