@@ -39,6 +39,12 @@ class DirectoryTests(unittest.TestCase):
             with self.subTest(extra=extra), self.assertRaises(SystemExit):
                 render.validate([dict(self.entry, **extra)])
 
+    def test_unspecified_bounty_does_not_imply_cash(self):
+        row = dict(self.entry, rewards=[])
+        render.validate([row])
+        self.assertIn("Unspecified", render.rewards(row))
+        self.assertIn("0 aktive offentlige", render.render([row]))
+
     def test_missing_reference(self):
         row = self.entry.copy()
         del row["program_url"]

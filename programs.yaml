@@ -68,9 +68,9 @@
   platform: none
   visibility: public
   status: unknown
-  comment: Kunne ikke nå policysiden i desember 2026. / The policy page timed out in December 2026.
+  comment: Retningslinjene er publisert, men siden svarte ikke ved ny kontroll. / A published policy was found, but the page timed out on recheck.
   type: rdp
-  program_url: https://www.jobreg.no/security.php
+  program_url: https://www.jobreg.no/security.php?lang=en
   rewards: [hall-of-fame]
 
 - name: Kahoot
@@ -78,12 +78,11 @@
   platform: intigriti
   visibility: private-known
   type: bug-bounty
-  rewards: [money]
+  rewards: []
   security_txt: https://kahoot.com/.well-known/security.txt
-  source: https://intigriti.com/companies
-  source_name: Intigriti
-  status: unknown
-  comment: Kilden er Intigritis generelle kundeliste, ikke en programside. / Source is Intigriti's general customer list, not a program page.
+  source: https://trust.kahoot.com/higher-education-enterprise-customers/
+  source_name: Kahoot! Trust Center
+  comment: Kahoot bekrefter programmet. Opptakskrav og dusør er ikke oppgitt. / Kahoot confirms the program. Access and reward terms are unpublished on this page.
 
 - name: Kahoot
   url: https://kahoot.com
@@ -112,9 +111,8 @@
   visibility: public
   type: bug-bounty
   program_url: https://www.morgenbladet.no/kontakt-oss
-  rewards: [money]
-  status: unknown
-  comment: Lenken går til en kontaktside. Dusør er ikke bekreftet. / The link leads to a contact page. A bounty could not be confirmed.
+  rewards: []
+  comment: Se «Sikkerhetsfeil og bug bounty». Eventuell belønning avhenger av alvorlighetsgrad og rapportens detaljnivå. / See “Sikkerhetsfeil og bug bounty”. Rewards depend on severity and report detail.
 
 - name: NBX
   url: https://nbx.com
@@ -383,7 +381,7 @@
   program_url: https://oslomarketsolutions.no/en/responsibledisclosure/
   rewards: []
   status: unknown
-  comment: Nettstedet har utløpt TLS-sertifikat per oktober 2026. / The site has an expired TLS certificate as of October 2026.
+  comment: Kunne ikke bekrefte policysiden på grunn av et utløpt TLS-sertifikat. / An expired TLS certificate prevented verification of the policy page.
 
 - name: Opera Software
   url: https://www.opera.com
@@ -482,7 +480,7 @@
   program_url: https://vdp.yara.com/
   rewards: [hall-of-fame]
   status: unknown
-  comment: VDP-siden svarer med feil TLS-sertifikat per oktober 2026. / The VDP site serves a mismatched TLS certificate as of October 2026.
+  comment: TLS-sertifikatet stemte ikke med domenet ved kontroll. / The TLS certificate did not match the policy domain during review.
 
 - name: Bane NOR
   url: https://www.banenor.no
@@ -564,7 +562,7 @@
   type: rdp
   rewards: []
   security_txt: https://www.bergen.kommune.no/.well-known/security.txt
-  comment: Utløpt security.txt. Kontroller kontaktinformasjonen hos virksomheten. / Expired security.txt. Confirm contact details with the organization.
+  comment: security.txt utløp 2024-10-24. Bekreft kontaktinformasjonen med kommunen. / security.txt expired 2024-10-24. Confirm contact details with the municipality.
 
 - name: Danske Bank
   url: https://danskebank.com
@@ -603,7 +601,7 @@
   rewards: []
   security_txt: https://holtalen.kommune.no/.well-known/security.txt
   status: unknown
-  comment: security.txt svarer 404 per november 2026. / security.txt returns 404 as of November 2026.
+  comment: Kontaktfilen ga HTTP 404 ved kontroll i desember 2026. / The contact file returned HTTP 404 in December 2026.
 
 - name: JustisCERT
   url: https://www.justiscert.no
@@ -660,7 +658,7 @@
   status: unknown
   type: contact-only
   rewards: []
-  comment: Utløpt security.txt. Kontroller kontaktinformasjonen hos virksomheten. / Expired security.txt. Confirm contact details with the organization.
+  comment: security.txt utløp 2026-10-13. Bekreft kontaktinformasjonen med kommunen. / security.txt expired 2026-10-13. Confirm contact details with the municipality.
   security_txt: https://www.ringerike.kommune.no/.well-known/security.txt
 
 - name: Statens vegvesen
@@ -686,7 +684,7 @@
   status: unknown
   type: contact-only
   rewards: []
-  comment: Utløpt security.txt. Kontroller kontaktinformasjonen hos virksomheten. / Expired security.txt. Confirm contact details with the organization.
+  comment: security.txt utløp 2024-01-31. Bekreft kontaktinformasjonen med kommunen. / security.txt expired 2024-01-31. Confirm contact details with the municipality.
   security_txt: https://www.sondre-land.kommune.no/.well-known/security.txt
 
 - name: Sykehuspartner
@@ -751,11 +749,12 @@
   url: https://www.gelato.com
   platform: none
   visibility: public
-  status: unknown
-  comment: Automatisk kontroll ble blokkert. / Automated verification was blocked.
+  comment: Rapporter sårbarheter til responsible.disclosure@gelato.com. / Report vulnerabilities to responsible.disclosure@gelato.com.
   type: contact-only
   rewards: []
   security_txt: https://www.gelato.com/.well-known/security.txt
+  source: https://www.gelato.com/trust
+  source_name: Gelato Trust Centre
 
 - name: Kantega
   url: https://www.kantega.no
@@ -794,10 +793,10 @@
   platform: none
   visibility: public
   type: rdp
-  program_url: https://support.remarkable.com/hc/en-us/articles/5068888862621-Vulnerability-Disclosure-Policy
+  program_url: https://support.remarkable.com/s/article/Vulnerability-Disclosure-Policy
   rewards: [hall-of-fame]
   security_txt: https://remarkable.com/.well-known/security.txt
-  comment: Utløpt security.txt. Se policysiden. / Expired security.txt. Refer to the policy page.
+  comment: security.txt utløp 2025-08-01. Bruk policysiden. / security.txt expired 2025-08-01. Use the policy page.
 
 - platform: intigriti
   visibility: undisclosed
@@ -889,7 +888,7 @@
   type: rdp
   program_url: https://www.vestlandfylke.no/security-policy
   rewards: []
-  comment: Utløpt security.txt. Se policysiden. / Expired security.txt. Refer to the policy page.
+  comment: security.txt utløp 2025-12-13. Bruk policysiden. / security.txt expired 2025-12-13. Use the policy page.
   security_txt: https://www.vestlandfylke.no/.well-known/security.txt
 
 - name: Voss herad

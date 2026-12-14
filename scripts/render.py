@@ -177,7 +177,7 @@ def platform_program(p):
 
 def rewards(p):
     if not p["rewards"]:
-        return "-"
+        return "Ikke oppgitt / Unspecified" if p["type"] == "bug-bounty" else "-"
     icons = " ".join(f'<span title="{title}">{emoji}</span>' for emoji, title in (REWARDS[r] for r in p["rewards"]))
     return icons + " ?" if p.get("status") == "unknown" else icons
 
