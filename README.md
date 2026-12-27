@@ -20,7 +20,7 @@ Her finner du norske bug bounty-programmer, retningslinjer for ansvarlig rapport
 | `security.txt` | En fil med sikkerhetskontakten til et nettsted, beskrevet i [RFC 9116](https://datatracker.ietf.org/doc/html/rfc9116). |
 
 <!-- programs:start -->
-**105 navngitte oppføringer** · 85 aktive · 17 med usikker status · 2 på pause · 1 stengt · Sist oppdatert 2026-12-14
+**105 navngitte oppføringer** · 85 aktive · 17 med usikker status · 2 på pause · 1 stengt · Sist oppdatert 2026-12-27
 
 💰 Pengedusør · 🏆 Offentlig anerkjennelse · 👕 Profilartikler · ⚠️ Usikker status · ⏸️ På pause · 🔴 Stengt
 
