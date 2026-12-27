@@ -5,20 +5,23 @@ on:
     branches: [main]
     paths: [programs.yaml, scripts/render.py, README.md, .github/workflows/render.yml]
   pull_request:
-    paths: [tests/**, programs.yaml, scripts/render.py, README.md, .github/workflows/render.yml]
+    paths: [tests/**, scripts/**, programs.yaml, "*.md", .github/**]
 
 permissions:
   contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
 
 jobs:
   validate:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
       - run: pip install pyyaml
@@ -41,10 +44,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
       - run: pip install pyyaml

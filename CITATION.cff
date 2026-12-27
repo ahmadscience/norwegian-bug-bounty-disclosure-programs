@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this directory, please credit it as below.
+title: Norwegian bug bounty and vulnerability disclosure programs
+type: dataset
+abstract: >-
+  A directory of bug bounty programs, vulnerability disclosure policies and
+  security.txt contacts for organizations in Norway, with a source for each
+  named entry.
+authors:
+  - name: ahmadscience and contributors
+url: https://github.com/ahmadscience/norwegian-bug-bounty-disclosure-programs
+repository-code: https://github.com/ahmadscience/norwegian-bug-bounty-disclosure-programs
+license: CC-BY-4.0
+keywords:
+  - bug bounty
+  - vulnerability disclosure
+  - responsible disclosure
+  - security.txt
+  - Norway

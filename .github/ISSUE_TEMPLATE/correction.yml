@@ -1,7 +1,7 @@
 name: Rettelse / Correction
 description: Noe i listen er feil, utdatert eller stengt. / Something in the list is wrong, outdated or closed.
 title: "Rettelse / Correction: "
-labels: [correction]
+labels: [bug]
 body:
   - type: input
     id: company

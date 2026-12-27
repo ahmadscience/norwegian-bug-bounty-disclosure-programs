@@ -32,31 +32,32 @@ PLATFORMS = {
 VISIBILITY = ("public", "private-known", "undisclosed")
 TYPES = ("bug-bounty", "rdp", "vdp", "contact-only")
 REWARDS = {
-    "money": ("💰", "Penger / Money"),
-    "hall-of-fame": ("🏆", "Hall of Fame"),
-    "swag": ("👕", "Swag"),
+    "money": "💰 Penger",
+    "hall-of-fame": "🏆 Hall of Fame",
+    "swag": "👕 Profilartikler",
 }
-MONTHS = ["Jan.", "Feb.", "Mar.", "Apr.", "Mai", "Jun.", "Jul.", "Aug.", "Sep.", "Okt.", "Nov.", "Des."]
+MONTHS = ["jan.", "feb.", "mars", "apr.", "mai", "juni", "juli", "aug.", "sep.", "okt.", "nov.", "des."]
 STATUS = {
     "active": None,
-    "unknown": ("⚠️", "Usikker status / Unknown status"),
-    "paused": ("⏸️", "På pause / Paused"),
-    "closed": ("🔴", "Stengt / Closed"),
+    "unknown": "⚠️ Usikker",
+    "paused": "⏸️ På pause",
+    "closed": "🔴 Stengt",
 }
 SECTIONS = [
     ("Offentlige programmer", None,
      lambda p: p["type"] == "bug-bounty" and p["visibility"] == "public"),
     ("Private programmer", "Deltakelse krever invitasjon fra virksomheten eller plattformen.",
      lambda p: p["type"] == "bug-bounty" and p["visibility"] == "private-known"),
-    ("Ansvarlig rapportering", "Her finner du retningslinjer for å melde fra om sårbarheter (VDP og RDP).",
+    ("Ansvarlig rapportering", "Virksomheter med publiserte retningslinjer for å melde fra om sårbarheter (VDP eller RDP), uten fast pengedusør.",
      lambda p: p["type"] in ("rdp", "vdp")),
-    ("Kun kontaktinformasjon", "Her har vi bare dokumentert en kontaktkanal.",
+    ("Kun kontaktinformasjon", "Virksomheter med en publisert sikkerhetskontakt, men uten egne retningslinjer vi kjenner til.",
      lambda p: p["type"] == "contact-only"),
 ]
 LAUNCHED_RE = re.compile(r"^(<= )?\d{4}(-(0[1-9]|1[0-2]))?$")
 TEXT_FIELDS = ("name", "unit", "source_name", "comment")
 URL_FIELDS = ("url", "unit_url", "program_url", "source", "security_txt")
 UNSAFE_TEXT_RE = re.compile(r"[|\[\]<>()`\\\n\r]")
+LONG_DASH_RE = re.compile("[\u2013\u2014]")
 URL_RE = re.compile(r"^https://[^\s|<>()\[\]`\\]+$")
 UPDATED_RE = re.compile(r" · Sist oppdatert \d{4}-\d{2}-\d{2}")
 
@@ -91,6 +92,8 @@ def validate(programs):
         for key in TEXT_FIELDS:
             if key in p and (not isinstance(p[key], str) or not p[key].strip() or UNSAFE_TEXT_RE.search(p[key])):
                 fail(i, f"'{key}' must be plain text without |[]<>()` characters")
+            if key in p and LONG_DASH_RE.search(p[key]):
+                fail(i, f"'{key}' must not contain en or em dashes")
         for key in URL_FIELDS:
             if key in p and (not isinstance(p[key], str) or not URL_RE.match(p[key])):
                 fail(i, f"'{key}' must be a plain https:// URL")
@@ -157,8 +160,7 @@ def company(p):
     if state == "closed":
         out = f"~~{out}~~"
     if state != "active":
-        emoji, title = STATUS[state]
-        out += f' <span title="{title}">{emoji}</span>'
+        out += f"<br>{STATUS[state]}"
     return out
 
 
@@ -172,14 +174,14 @@ def platform_program(p):
         links.append(link(meta[0] if meta else label, url))
     if p.get("security_txt") and p["security_txt"] != url:
         links.append(link("security.txt", p["security_txt"]))
-    return "<br>".join(links) or "–"
+    return "<br>".join(links) or "Ingen oppgitt"
 
 
 def rewards(p):
     if not p["rewards"]:
-        return "Ukjent" if p["type"] == "bug-bounty" else "–"
-    icons = " ".join(f'<span title="{title}">{emoji}</span>' for emoji, title in (REWARDS[r] for r in p["rewards"]))
-    return icons + " ?" if p.get("status") == "unknown" else icons
+        return "Ukjent" if p["type"] == "bug-bounty" else "Ingen oppgitt"
+    labels = "<br>".join(REWARDS[r] for r in p["rewards"])
+    return labels + " (ubekreftet)" if p.get("status") == "unknown" else labels
 
 
 def month_year(value):
@@ -197,11 +199,11 @@ def details(p):
     note = p.get("comment", "").partition(" / ")[0].strip()
     extra = []
     if "launched" in p:
-        date = month_year(str(p["launched"])).lower().replace("<= ", "senest ")
+        date = month_year(str(p["launched"])).replace("<= ", "senest ")
         extra.append(f"Lansert {date}")
     if "source" in p and p["source"] not in (p.get("program_url"), p.get("security_txt")):
         extra.append(link(p.get("source_name", "Kilde"), p["source"]))
-    return "<br>".join(filter(None, (note, " · ".join(extra)))) or "–"
+    return "<br>".join(filter(None, (note, " · ".join(extra))))
 
 
 def sort_key(p):

@@ -123,6 +123,11 @@ def is_known(host, known):
     return any(".".join(parts[i:]) in known for i in range(len(parts) - 1))
 
 
+def cell(value):
+    """Make text fetched from third-party files safe inside a Markdown table cell."""
+    return " ".join(str(value).split()).replace("|", "\\|").replace("<", "&lt;") or "-"
+
+
 def chapman(n1, n2, m):
     """Chapman's bias-corrected Lincoln-Petersen estimate of population size."""
     return (n1 + 1) * (n2 + 1) / (m + 1) - 1
@@ -182,8 +187,8 @@ def main():
            "| Organisation | Org.nr | Form | Ansatte | security.txt | Policy | Problems |",
            "|---|---|---|---|---|---|---|"]
     for r in sorted(new, key=lambda r: -(r["employees"] or 0)):
-        out.append(f"| {r['name']} | {r['orgnr']} | {r['form']} | {r['employees']} | {r['security_txt']} | "
-                   f"{r['policy'] or '-'} | {r['problems'] or '-'} |")
+        out.append("| " + " | ".join(cell(r[k]) for k in (
+            "name", "orgnr", "form", "employees", "security_txt", "policy", "problems")) + " |")
 
     if not args.no_diodb:
         leads = [d for d in diodb_leads() if not any(is_known(h, known) for h in d["hosts"])]
