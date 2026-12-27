@@ -1091,3 +1091,161 @@
   program_url: https://www.uio.no/tjenester/it/adm-app/nettskjema/mer-om/informasjonssikkerhet/responsible-disclosure.html
   rewards: []
   comment: Egne retningslinjer for Nettskjema. Ingen dusørordning. / Separate policy for Nettskjema. No bounty program.
+
+- name: Oslo universitetssykehus
+  url: https://www.oslo-universitetssykehus.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.oslo-universitetssykehus.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
+- name: Akershus universitetssykehus
+  url: https://www.ahus.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.ahus.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
+- name: Vestre Viken
+  url: https://www.vestreviken.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.vestreviken.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
+- name: Sykehuset Innlandet
+  url: https://www.sykehuset-innlandet.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.sykehuset-innlandet.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
+- name: Sørlandet sykehus
+  url: https://www.sshf.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.sshf.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
+- name: Sykehuset Østfold
+  url: https://www.sykehuset-ostfold.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.sykehuset-ostfold.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
+- name: Sykehuset i Vestfold
+  url: https://www.siv.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.siv.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
+- name: Helse Bergen
+  url: https://www.helse-bergen.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-bergen.no/.well-known/security.txt
+  comment: 'Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder. / Contact: security@nhn.no. The file is shared by several hospital websites.'
+
+- name: St. Olavs hospital
+  url: https://www.stolav.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.stolav.no/.well-known/security.txt
+  comment: 'Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder. / Contact: security@nhn.no. The file is shared by several hospital websites.'
+
+- name: Helse Stavanger
+  url: https://www.helse-stavanger.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-stavanger.no/.well-known/security.txt
+  comment: 'Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder. / Contact: security@nhn.no. The file is shared by several hospital websites.'
+
+- name: Universitetssykehuset Nord-Norge
+  url: https://www.unn.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.unn.no/.well-known/security.txt
+  comment: 'Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder. / Contact: security@nhn.no. The file is shared by several hospital websites.'
+
+- name: Helse Møre og Romsdal
+  url: https://www.helse-mr.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-mr.no/.well-known/security.txt
+  comment: 'Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder. / Contact: security@nhn.no. The file is shared by several hospital websites.'
+
+- name: Nordlandssykehuset
+  url: https://www.nordlandssykehuset.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.nordlandssykehuset.no/.well-known/security.txt
+  comment: 'Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder. / Contact: security@nhn.no. The file is shared by several hospital websites.'
+
+- name: NTNU
+  url: https://www.ntnu.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.ntnu.no/.well-known/security.txt
+  comment: 'Kontakt: soc@ntnu.no. / Contact: soc@ntnu.no.'
+
+- name: DNB
+  url: https://www.dnb.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.dnb.no/.well-known/security.txt
+  comment: 'Kontakt: irt@dnb.no. / Contact: irt@dnb.no.'
+
+- name: Bærum kommune
+  url: https://www.baerum.kommune.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: [hall-of-fame]
+  security_txt: https://www.baerum.kommune.no/.well-known/security.txt
+  comment: Kortfattet policy i security.txt. Kan gi offentlig anerkjennelse for alvorlige funn. / Short policy in security.txt. May credit severe findings publicly.

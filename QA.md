@@ -6,7 +6,7 @@ The latest review comes first. Older figures apply to the date they were written
 
 ## 27. desember 2026 / 27 December 2026
 
-We requested every reporting page, source and `security.txt` file in the data and compared the responses with each entry. For HackerOne we read the public JSON for each page, which states whether an organization has claimed it and whether it accepts reports. After the review, the data holds 105 named entries: 85 active, 17 uncertain, 2 paused and 1 closed.
+We requested every reporting page, source and `security.txt` file in the data and compared the responses with each entry. For HackerOne we read the public JSON for each page, which states whether an organization has claimed it and whether it accepts reports. After the review, the data holds 121 named entries: 101 active, 17 uncertain, 2 paused and 1 closed.
 
 ### Endret status / Changed status
 
@@ -27,6 +27,15 @@ We requested every reporting page, source and `security.txt` file in the data an
 - **Hall of Fame** pages were found for [Nordnet](https://www.nordnet.se/security-disclosure/hall-of-fame), [Oslo kommune](https://www.oslo.kommune.no/security-acknowledgments/), [Universitetet i Oslo](https://www.uio.no/english/services/it/security/cert/hall-of-fame.html), [Valgdirektoratet](https://www.valg.no/.well-known/acknowledgements.txt), [Norkart](https://www.norkart.no/om-oss/trust-center) and [Voss herad](https://voss.herad.no/security/acknowledgments/).
 - **security.txt** links were added for ITX Norge, Veisla Software, Postkodelotteriet, Swedbank, Clevo and Anvist. The dead link for Tryg was removed.
 - **Terms** were updated from the source for Ardoq (launched in 2016), [SpareBank 1](https://sparebank1.dev/bounty), Oda and Adnuntius.
+
+### Nye virksomheter / New organizations
+
+The discovery script checked the websites of 50 of the largest employers in Enhetsregisteret and found 17 unlisted `security.txt` files. We read each file and added 16 entries.
+
+- **Helse Sør-Øst** · Seven hospital trusts are named in Appendix A of the [shared policy](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf): Oslo universitetssykehus, Akershus universitetssykehus, Vestre Viken, Sykehuset Innlandet, Sørlandet sykehus, Sykehuset Østfold and Sykehuset i Vestfold. Their contact files link to an older address that returns 404, so we link to the current one.
+- **Contact only** · Helse Bergen, St. Olavs hospital, Helse Stavanger, Universitetssykehuset Nord-Norge, Helse Møre og Romsdal, Nordlandssykehuset, NTNU and DNB publish a valid contact file. We found no separate policy for them. NTNU's file expires on 31 December 2026.
+- **Bærum kommune** · The [contact file](https://www.baerum.kommune.no/.well-known/security.txt) includes a short policy and offers public credit for severe findings.
+- **Stavanger kommune** · Not added. Its [contact file](https://www.stavanger.kommune.no/.well-known/security.txt) expired on 1 January 2024.
 
 ### Ikke bekreftet / Not verified
 

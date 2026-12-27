@@ -20,7 +20,7 @@ Her finner du norske bug bounty-programmer, retningslinjer for ansvarlig rapport
 | `security.txt` | En fil med sikkerhetskontakten til et nettsted, beskrevet i [RFC 9116](https://datatracker.ietf.org/doc/html/rfc9116). |
 
 <!-- programs:start -->
-**105 navngitte oppføringer** · 85 aktive · 17 med usikker status · 2 på pause · 1 stengt · Sist oppdatert 2026-12-27
+**121 navngitte oppføringer** · 101 aktive · 17 med usikker status · 2 på pause · 1 stengt · Sist oppdatert 2026-12-27
 
 💰 Pengedusør · 🏆 Offentlig anerkjennelse · 👕 Profilartikler · ⚠️ Usikker status · ⏸️ På pause · 🔴 Stengt
 
@@ -70,9 +70,11 @@ Virksomheter med publiserte retningslinjer for å melde fra om sårbarheter (VDP
 |Virksomhet|Rapportering|Dusør|Merknad og kilde|
 |---|---|---|---|
 |[Adnuntius](https://adnuntius.com)|[Retningslinjer](https://adnuntius.com/responsible-disclosure)|Ingen oppgitt|Kan gi pengebelønning etter eget skjønn.|
+|[Akershus universitetssykehus](https://www.ahus.no)|[security.txt](https://www.ahus.no/.well-known/security.txt)|Ingen oppgitt|Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør.<br>[Sykehuspartner HF](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf)|
 |[Anvist](https://anvist.no)|[Retningslinjer](https://anvist.no/sikkerhet)<br>[security.txt](https://anvist.no/.well-known/security.txt)|Ingen oppgitt|Kan kreditere innmelderen etter retting.|
 |[AutoStore](https://www.autostoresystem.com)|[Retningslinjer](https://www.autostoresystem.com/legal/vulnerability-disclosure-policy-responsible-research-guidelines)|Ingen oppgitt|Ingen dusør. Offentlig anerkjennelse vurderes individuelt.|
 |[Bergen kommune](https://www.bergen.kommune.no)<br>⚠️ Usikker|[security.txt](https://www.bergen.kommune.no/.well-known/security.txt)|Ingen oppgitt|security.txt utløp 2024-10-24. Bekreft kontaktinformasjonen med kommunen.|
+|[Bærum kommune](https://www.baerum.kommune.no)|[security.txt](https://www.baerum.kommune.no/.well-known/security.txt)|🏆 Hall of Fame|Kortfattet policy i security.txt. Kan gi offentlig anerkjennelse for alvorlige funn.|
 |[Clevo](https://clevo.no)|[Retningslinjer](https://clevo.no/ansvarlig-varsling)<br>[security.txt](https://clevo.no/.well-known/security.txt)|Ingen oppgitt|Kan gi offentlig anerkjennelse etter ønske.|
 |[Cognite](https://www.cognite.com)|[Retningslinjer](https://docs.cognite.com/cdf/trust/vulnerability-disclosure-policy)<br>[security.txt](https://www.cognite.com/.well-known/security.txt)|Ingen oppgitt||
 |[Dagbladet](https://www.dagbladet.no)<br>⚠️ Usikker|[HackerOne](https://hackerone.com/dagbladet)|Ingen oppgitt|HackerOne-siden er ikke bekreftet av virksomheten og mangler vilkår.|
@@ -106,6 +108,7 @@ Virksomheter med publiserte retningslinjer for å melde fra om sårbarheter (VDP
 |[Norsk Hydro](https://www.hydro.com)<br>⚠️ Usikker|[HackerOne](https://hackerone.com/norskhydroasa)|Ingen oppgitt|HackerOne-siden er ikke bekreftet av virksomheten og mangler vilkår.|
 |[NRK](https://nrk.no)|[Retningslinjer](https://info.nrk.no/responsible-disclosure-policy/)<br>[security.txt](https://nrk.no/.well-known/security.txt)|🏆 Hall of Fame||
 |[Oslo kommune](https://www.oslo.kommune.no)|[Retningslinjer](https://www.oslo.kommune.no/security-policy/)<br>[security.txt](https://www.oslo.kommune.no/.well-known/security.txt)|🏆 Hall of Fame||
+|[Oslo universitetssykehus](https://www.oslo-universitetssykehus.no)|[security.txt](https://www.oslo-universitetssykehus.no/.well-known/security.txt)|Ingen oppgitt|Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør.<br>[Sykehuspartner HF](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf)|
 |[Postkodelotteriet](https://www.postkodelotteriet.no)|[Intigriti](https://app.intigriti.com/programs/postcodelotterygroup/postcodelotterygroupvdp/detail)<br>[security.txt](https://www.postkodelotteriet.no/.well-known/security.txt)|Ingen oppgitt|Rapporter via konsernets program. Ingen pengedusør.<br>[Postkodelotteriet](https://www.postkodelotteriet.no/ovrigt/responsible-disclosure.html)|
 |[PostNord](https://www.postnord.com)|[YesWeHack](https://vdp.postnord.com/)<br>[security.txt](https://www.postnord.com/.well-known/security.txt)|🏆 Hall of Fame||
 |[Preppio](https://www.preppio.com)|[Retningslinjer](https://www.preppio.com/vulnerability-disclosure-program)|Ingen oppgitt|Eventuell belønning vurderes individuelt.|
@@ -115,7 +118,11 @@ Virksomheter med publiserte retningslinjer for å melde fra om sårbarheter (VDP
 |[Signicat](https://www.signicat.com)|[Intigriti](https://app.intigriti.com/programs/signicat/signicatresponsibledisclosure/detail)<br>[security.txt](https://www.signicat.com/.well-known/security.txt)|🏆 Hall of Fame||
 |[Storebrand](https://www.storebrand.no)|[Intigriti](https://app.intigriti.com/programs/spp-storebrand/storebrand-rd/detail)<br>[security.txt](https://www.storebrand.no/.well-known/security.txt)|Ingen oppgitt|Lansert jan. 2026|
 |[Swedbank](https://www.swedbank.no)|[Retningslinjer](https://www.swedbank.no/kontakt-oss/har-du-funnet-et-sikkerhetshull.html)<br>[security.txt](https://www.swedbank.no/.well-known/security.txt)|Ingen oppgitt|Norsk rapporteringsside. Banken anbefaler PGP.|
+|[Sykehuset i Vestfold](https://www.siv.no)|[security.txt](https://www.siv.no/.well-known/security.txt)|Ingen oppgitt|Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør.<br>[Sykehuspartner HF](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf)|
+|[Sykehuset Innlandet](https://www.sykehuset-innlandet.no)|[security.txt](https://www.sykehuset-innlandet.no/.well-known/security.txt)|Ingen oppgitt|Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør.<br>[Sykehuspartner HF](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf)|
+|[Sykehuset Østfold](https://www.sykehuset-ostfold.no)|[security.txt](https://www.sykehuset-ostfold.no/.well-known/security.txt)|Ingen oppgitt|Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør.<br>[Sykehuspartner HF](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf)|
 |[Sykehuspartner](https://www.sykehuspartner.no)|[Retningslinjer](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf)<br>[security.txt](https://www.sykehuspartner.no/.well-known/security.txt)|Ingen oppgitt|Felles policy for Helse Sør-Øst. Takkebrev, ingen pengedusør.|
+|[Sørlandet sykehus](https://www.sshf.no)|[security.txt](https://www.sshf.no/.well-known/security.txt)|Ingen oppgitt|Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør.<br>[Sykehuspartner HF](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf)|
 |[Tally](https://www.tally.no)|[Retningslinjer](https://www.tally.no/sikkerhet)|Ingen oppgitt|Se «Ansvarlig rapportering av sårbarheter».|
 |[Telia](https://www.telia.no)<br>⚠️ Usikker|[HackerOne](https://hackerone.com/teliasoneraab)|Ingen oppgitt|HackerOne-siden er ikke bekreftet av virksomheten og mangler vilkår.|
 |[Tryg Forsikring](https://www.tryg.no)|[Retningslinjer](https://tryg.com/en/responsible-disclosure)|Ingen oppgitt|Nordisk konsern, dekker Tryg Norge. Kontakt: irt@tryg.com.|
@@ -125,6 +132,7 @@ Virksomheter med publiserte retningslinjer for å melde fra om sårbarheter (VDP
 |[Veisla Software](https://veislasoftware.no)|[Retningslinjer](https://veislasoftware.no/no/disclosure)<br>[security.txt](https://veislasoftware.no/.well-known/security.txt)|Ingen oppgitt|Gjelder Veisla. Ingen betalt dusørordning.|
 |[Vend](https://vend.com)|[Retningslinjer](https://vend.com/responsible-disclosure-policy.txt)<br>[security.txt](https://vend.com/.well-known/security.txt)|🏆 Hall of Fame|Dekker også finn.no. Ingen pengedusør.|
 |[Vestland fylkeskommune](https://www.vestlandfylke.no)|[Retningslinjer](https://www.vestlandfylke.no/security-policy)<br>[security.txt](https://www.vestlandfylke.no/.well-known/security.txt)|Ingen oppgitt|security.txt utløp 2025-12-13. Bruk policysiden.|
+|[Vestre Viken](https://www.vestreviken.no)|[security.txt](https://www.vestreviken.no/.well-known/security.txt)|Ingen oppgitt|Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør.<br>[Sykehuspartner HF](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf)|
 |[Vipps](https://vipps.no)|[Retningslinjer](https://vipps.no/sikkerhet/responsible-disclosure-policy/)<br>[security.txt](https://vipps.no/.well-known/security.txt)|🏆 Hall of Fame||
 |[Visma](https://visma.no)|[Intigriti](https://app.intigriti.com/researcher/programs/visma/VismaResponsibleDisclosure)|👕 Profilartikler<br>🏆 Hall of Fame|[Visma](https://www.visma.com/trust-centre/responsible-disclosure)|
 |[Voss herad](https://voss.herad.no)|[Retningslinjer](https://voss.herad.no/security/policy)<br>[security.txt](https://voss.herad.no/.well-known/security.txt)|🏆 Hall of Fame||
@@ -140,23 +148,31 @@ Virksomheter med en publisert sikkerhetskontakt, men uten egne retningslinjer vi
 |---|---|---|---|
 |[Bane NOR](https://www.banenor.no)<br>⚠️ Usikker|[security.txt](https://www.banenor.no/.well-known/security.txt)|Ingen oppgitt|Automatisk kontroll ble blokkert i desember 2026.|
 |[BankID Norge](https://www.bankid.no)|[security.txt](https://bankid.no/.well-known/security.txt)|🏆 Hall of Fame|Ingen egen policyside funnet, bare security.txt.|
+|[DNB](https://www.dnb.no)|[security.txt](https://www.dnb.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: irt@dnb.no.|
 |[Forsvaret](https://www.forsvaret.no)|[security.txt](https://www.forsvaret.no/.well-known/security.txt)|Ingen oppgitt||
 |[Gelato](https://www.gelato.com)|[security.txt](https://www.gelato.com/.well-known/security.txt)|Ingen oppgitt|Rapporter sårbarheter til responsible.disclosure@gelato.com.<br>[Gelato Trust Centre](https://www.gelato.com/trust)|
 |[Gjensidige](https://www.gjensidige.no)|[security.txt](https://www.gjensidige.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: sikkerhet@gjensidige.no.|
 |[Handelsbanken](https://www.handelsbanken.no)|[security.txt](https://www.handelsbanken.se/.well-known/security.txt)|Ingen oppgitt|Konsernets SIRT dekker handelsbanken.no.<br>[Trusted Introducer](https://tf-csirt.org/trusted-introducer/directory/teams/handelsbanken-sirt/)|
+|[Helse Bergen](https://www.helse-bergen.no)|[security.txt](https://www.helse-bergen.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder.|
+|[Helse Møre og Romsdal](https://www.helse-mr.no)|[security.txt](https://www.helse-mr.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder.|
+|[Helse Stavanger](https://www.helse-stavanger.no)|[security.txt](https://www.helse-stavanger.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder.|
 |[Holtålen kommune](https://holtalen.kommune.no)<br>⚠️ Usikker|[security.txt](https://holtalen.kommune.no/.well-known/security.txt)|Ingen oppgitt|Kontaktfilen ga HTTP 404 ved kontroll i desember 2026.|
 |[Kongsberg Gruppen](https://www.kongsberg.com)|[security.txt](https://www.kongsberg.com/.well-known/security.txt)|Ingen oppgitt|Kontakt oppgitt som fritekst.|
 |[NAV](https://www.nav.no)|[security.txt](https://nav.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: soc@nav.no.|
+|[Nordlandssykehuset](https://www.nordlandssykehuset.no)|[security.txt](https://www.nordlandssykehuset.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder.|
 |[Norkart](https://www.norkart.no)|[security.txt](https://norkart.no/.well-known/security.txt)|🏆 Hall of Fame||
+|[NTNU](https://www.ntnu.no)|[security.txt](https://www.ntnu.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: soc@ntnu.no.|
 |[Ringerike kommune](https://www.ringerike.kommune.no)<br>⚠️ Usikker|[security.txt](https://www.ringerike.kommune.no/.well-known/security.txt)|Ingen oppgitt|security.txt utløp 2026-10-13. Bekreft kontaktinformasjonen med kommunen.|
 |[Sbanken](https://www.sbanken.no)|[security.txt](https://sbanken.no/.well-known/security.txt)|Ingen oppgitt|Del av DNB, kontakt irt@dnb.no.|
 |[Skatteetaten](https://www.skatteetaten.no)|[security.txt](https://www.skatteetaten.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: csirt@skatteetaten.no.|
+|[St. Olavs hospital](https://www.stolav.no)|[security.txt](https://www.stolav.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder.|
 |[Stange kommune](https://www.stange.kommune.no)|[security.txt](https://www.stange.kommune.no/.well-known/security.txt)|Ingen oppgitt||
 |[Statens vegvesen](https://www.vegvesen.no)|[security.txt](https://www.vegvesen.no/.well-known/security.txt)|Ingen oppgitt||
 |[Statkraft](https://www.statkraft.com)|[Kontakt](https://www.statkraft.com/about-statkraft/irt/)<br>[security.txt](https://www.statkraft.com/.well-known/security.txt)|Ingen oppgitt|IRT-kontakt: csirt@statkraft.com, ingen egen policyside.|
 |[Søndre Land kommune](https://www.sondre-land.kommune.no)<br>⚠️ Usikker|[security.txt](https://www.sondre-land.kommune.no/.well-known/security.txt)|Ingen oppgitt|security.txt utløp 2024-01-31. Bekreft kontaktinformasjonen med kommunen.|
 |[Telenor](https://www.telenor.no) - Telenor Norge|[security.txt](https://www.telenor.no/.well-known/security.txt)|Ingen oppgitt||
 |[Trøndelag fylkeskommune](https://www.trondelagfylke.no)<br>⚠️ Usikker|[security.txt](https://trondelagfylke.no/.well-known/security.txt)|Ingen oppgitt|Kontaktfilen ga HTTP 404 ved kontroll i desember 2026.|
+|[Universitetssykehuset Nord-Norge](https://www.unn.no)|[security.txt](https://www.unn.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: security@nhn.no. Filen er felles for flere sykehusnettsteder.|
 |[Valgdirektoratet](https://www.valg.no)|[security.txt](https://www.valg.no/.well-known/security.txt)|🏆 Hall of Fame|Kontakt: sikkerhet@valg.no.|
 <!-- programs:end -->
 
@@ -166,6 +182,7 @@ Disse virksomhetene kan gi offentlig anerkjennelse til dem som melder fra om så
 
 <!-- halloffame:start -->
 - [BankID Norge](https://bankid.no/.well-known/security.txt)
+- [Bærum kommune](https://www.baerum.kommune.no/.well-known/security.txt)
 - [Digdir](https://www.digdir.no/digdir/responsible-disclosure-policy/6386)
 - [Gi Effektivt](https://gieffektivt.no/responsible-disclosure)
 - [Horde](https://horde.no/responsible-disclosure/)
