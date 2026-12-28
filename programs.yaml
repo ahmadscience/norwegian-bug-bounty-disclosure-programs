@@ -1169,6 +1169,28 @@
   source_name: Sykehuspartner HF
   comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
 
+- name: Sykehuset Telemark
+  url: https://www.sthf.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.sthf.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
+- name: Sunnaas sykehus
+  url: https://www.sunnaas.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.sunnaas.no/.well-known/security.txt
+  source: https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf
+  source_name: Sykehuspartner HF
+  comment: Omfattet av felles policy for Helse Sør-Øst. Ingen pengedusør. / Covered by the shared policy for Helse Sør-Øst. No cash reward.
+
 - name: Helse Bergen
   url: https://www.helse-bergen.no
   platform: none
