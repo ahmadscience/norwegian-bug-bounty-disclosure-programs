@@ -4,6 +4,10 @@ Nyeste kontroll står øverst. Eldre tall gjelder datoen de ble skrevet. Oppdate
 
 The latest review comes first. Older figures apply to the date they were written. Current figures are in the [directory](README.md).
 
+## 28. desember 2026 / 28 December 2026
+
+We added Sykehuset Telemark and Sunnaas sykehus. Both are named in Appendix A of the [shared policy for Helse Sør-Øst](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf), and both publish a contact file that is valid until 31 December 2030. The data now holds 123 named entries: 103 active, 17 uncertain, 2 paused and 1 closed.
+
 ## 27. desember 2026 / 27 December 2026
 
 We requested every reporting page, source and `security.txt` file in the data and compared the responses with each entry. For HackerOne we read the public JSON for each page, which states whether an organization has claimed it and whether it accepts reports. After the review, the data holds 121 named entries: 101 active, 17 uncertain, 2 paused and 1 closed.
