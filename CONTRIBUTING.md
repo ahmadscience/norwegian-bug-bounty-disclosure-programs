@@ -26,6 +26,7 @@ Eksempel på en oppføring / Example entry:
   launched: 2022-04
   source: https://oda.com/.well-known/security.txt
   source_name: security.txt
+  comment: Opptil 3000 euro. Be om invitasjon via security@oda.com. / Up to 3,000 euros. Request an invite at security@oda.com.
 ```
 
 Bruk `status: paused` når plattformen oppgir at programmet er satt på pause. Er et program stengt? Sett `status: closed` i stedet for å fjerne oppføringen.
@@ -48,6 +49,8 @@ Don't want to open a pull request? [Open an issue](../../issues/new/choose) with
   Private programs only if their existence is publicly known (`visibility: private-known`) and you can cite a source. If the program is secret, omit `name` and set `visibility: undisclosed`.
 - Ikke legg til en virksomhet bare fordi du synes de *burde* hatt et program. De må faktisk ha en publisert kanal for rapportering.
   Don't add an organization just because you think they *should* have a program. They need an actual published reporting channel.
+- En HackerOne-side er ikke nok alene. HackerOne har også katalogsider som virksomheten ikke har tatt i bruk. Slike sider mangler vilkår og skal ha `status: unknown`.
+  A HackerOne page is not enough on its own. HackerOne also hosts directory pages that the organization never claimed. Those pages have no terms and need `status: unknown`.
 
 ## Kilder og status / Sources and status
 
@@ -58,6 +61,10 @@ Provide at least one public reference in `program_url`, `security_txt` or `sourc
 Skriv merknader på norsk først. Du kan legge til en engelsk oversettelse etter ` / `. Tabellen viser bare den norske delen.
 
 Write notes in Norwegian first. An optional English translation can follow ` / `. The README table displays only the Norwegian part.
+
+Skriv kort og konkret, og bruk punktum eller komma i stedet for tankestrek. Sjekken avviser lange tankestreker.
+
+Keep notes short and specific, and use a period or comma instead of a dash. The check rejects en and em dashes.
 
 ## Forhåndsvise lokalt / Preview locally
 
@@ -71,9 +78,9 @@ Kjør `python3 scripts/render.py --check` for å se om `README.md` er i sync med
 
 Run `python3 scripts/render.py --check` to see whether `README.md` is in sync with `programs.yaml` without writing anything.
 
-`python3 scripts/check_links.py` sjekker at alle lenker i `programs.yaml` fungerer. Den kjører også automatisk hver uke.
+`python3 scripts/check_links.py` sjekker at alle lenker i `programs.yaml` fungerer, om `security.txt`-filer er utløpt og om HackerOne-sider er satt på pause eller ikke er i bruk. Den kjører også automatisk hver uke.
 
-`python3 scripts/check_links.py` checks that every link in `programs.yaml` works. It also runs automatically every week.
+`python3 scripts/check_links.py` checks that every link in `programs.yaml` works, whether `security.txt` files have expired and whether HackerOne pages are paused or unclaimed. It also runs automatically every week.
 
 `python3 scripts/discover.py` leter etter norske virksomheter som ikke står i listen ennå: den henter de største selskapene og hele offentlig sektor fra Enhetsregisteret, sjekker nettsidene deres for `security.txt`, og sammenligner med disclose.io sin liste. Resultatet er kandidater som må sjekkes manuelt, ikke ferdige oppføringer. Den kjører automatisk hver måned, og rapporten ligger som artefakt på kjøringen under Actions.
 

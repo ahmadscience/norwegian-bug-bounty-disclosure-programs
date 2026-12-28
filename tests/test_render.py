@@ -1,3 +1,4 @@
+import re
 import unittest
 
 import yaml
@@ -74,4 +75,30 @@ class DirectoryTests(unittest.TestCase):
             yaml.load("- status: unknown\n  status: active", Loader=render.ProgramLoader)
 
     def test_contact_only_has_no_implied_program(self):
-        self.assertEqual(render.platform_program({"type": "contact-only", "platform": "none"}), "–")
+        self.assertEqual(render.platform_program({"type": "contact-only", "platform": "none"}), "Ingen oppgitt")
+
+    def test_labels_are_readable_without_icons(self):
+        row = dict(self.entry, status="unknown", rewards=["money"])
+        self.assertIn("Usikker", render.company(row))
+        self.assertEqual(render.rewards(row), "💰 Penger (ubekreftet)")
+
+    def test_norwegian_months(self):
+        self.assertEqual(render.month_year("2022-07"), "juli 2022")
+        self.assertEqual(render.month_year("<= 2020-03"), "<= mars 2020")
+
+    def test_long_dashes_are_rejected_in_notes(self):
+        for dash in ("\u2013", "\u2014"):
+            with self.subTest(dash=dash), self.assertRaises(SystemExit):
+                render.validate([dict(self.entry, comment=f"Tekst {dash} mer")])
+
+    def test_public_text_has_no_long_dashes(self):
+        files = [*render.ROOT.glob("*.md"), render.DATA, render.ROOT / "CITATION.cff",
+                 *(render.ROOT / ".github").rglob("*.md"), *(render.ROOT / ".github").rglob("*.yml")]
+        for path in files:
+            with self.subTest(path=path.name):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), render.LONG_DASH_RE)
+
+    def test_readme_section_links_resolve(self):
+        text = render.README.read_text(encoding="utf-8")
+        headings = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"^#+ (.+)$", text, re.M)}
+        self.assertLessEqual(set(re.findall(r"\]\(#([^)]+)\)", text)), headings)

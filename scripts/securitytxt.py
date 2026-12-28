@@ -1,6 +1,7 @@
 """Fetch and parse security.txt files (RFC 9116). Shared by check_links.py and discover.py."""
 
 import datetime as dt
+import http.client
 import socket
 import urllib.error
 import urllib.request
@@ -14,7 +15,7 @@ def parse(body):
     """Return a dict of lowercased field -> list of values, plus 'signed' and 'expires_at'."""
     fields = {}
     signed = "-----BEGIN PGP SIGNED MESSAGE-----" in body
-    for raw in body.splitlines():
+    for raw in body.lstrip("\ufeff").splitlines():
         line = raw.strip()
         if not line or line.startswith("#") or ":" not in line:
             continue
@@ -51,6 +52,13 @@ def problems(parsed, now=None):
     return out
 
 
+def expires_soon(parsed, days=30, now=None):
+    """True if the file is still valid but its Expires date is at most `days` away."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    at = parsed["expires_at"]
+    return at is not None and now <= at <= now + dt.timedelta(days=days)
+
+
 def fetch(url, timeout=15):
     """Return (final_url, body) if url serves something that looks like a security.txt, else None."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -59,7 +67,7 @@ def fetch(url, timeout=15):
             ctype = resp.headers.get("Content-Type", "")
             body = resp.read(65536).decode("utf-8", "replace")
             final = resp.geturl()
-    except (urllib.error.URLError, socket.timeout, ConnectionError, OSError, ValueError):
+    except (urllib.error.URLError, socket.timeout, http.client.HTTPException, OSError, ValueError):
         return None
     low = body.lower()
     if "contact:" not in low or "<html" in low or "html" in ctype.lower():

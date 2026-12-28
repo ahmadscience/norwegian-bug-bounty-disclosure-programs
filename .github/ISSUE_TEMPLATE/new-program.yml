@@ -1,7 +1,7 @@
 name: Nytt program / New program
 description: Foreslå et norsk bug bounty-, VDP- eller disclosure-program som mangler. / Suggest a missing Norwegian bug bounty, VDP or disclosure program.
 title: "Nytt program / New program: "
-labels: [new-program]
+labels: [enhancement]
 body:
   - type: input
     id: company
