@@ -257,6 +257,7 @@
   program_url: https://vipps.no/sikkerhet/responsible-disclosure-policy/
   rewards: [hall-of-fame]
   security_txt: https://vipps.no/.well-known/security.txt
+  comment: security.txt utløp 2026-12-31. Bruk policysiden. / security.txt expired 2026-12-31. Use the policy page.
 
 - name: Visma
   url: https://visma.no
@@ -331,7 +332,8 @@
   type: contact-only
   rewards: []
   security_txt: https://www.gjensidige.no/.well-known/security.txt
-  comment: 'Kontakt: sikkerhet@gjensidige.no. / Contact: sikkerhet@gjensidige.no.'
+  status: unknown
+  comment: 'Kontakt: sikkerhet@gjensidige.no. security.txt utløp 2026-12-31. / Contact: sikkerhet@gjensidige.no. security.txt expired 2026-12-31.'
 
 - name: Kongsberg Gruppen
   url: https://www.kongsberg.com
@@ -504,7 +506,7 @@
   program_url: https://www.vy.no/en/conditions-and-privacy/vulnerability-disclosure-policy
   rewards: []
   security_txt: https://www.vy.no/.well-known/security.txt
-  comment: Tidligere NSB. / Formerly NSB.
+  comment: Tidligere NSB. security.txt utløp 2026-12-31. Bruk policysiden. / Formerly NSB. security.txt expired 2026-12-31. Use the policy page.
 
 - name: Yara
   url: https://www.yara.com
@@ -751,7 +753,7 @@
   program_url: https://www.uio.no/english/services/it/security/cert/vulnerability-disclosure-policy.html
   rewards: [hall-of-fame]
   security_txt: https://www.uio.no/.well-known/security.txt
-  comment: Drives av UiO-CERT. / Run by UiO-CERT.
+  comment: Drives av UiO-CERT. security.txt utløp 2026-12-31. Bruk policysiden. / Run by UiO-CERT. security.txt expired 2026-12-31. Use the policy page.
 
 - name: Dagbladet
   url: https://www.dagbladet.no
@@ -1252,7 +1254,8 @@
   type: contact-only
   rewards: []
   security_txt: https://www.ntnu.no/.well-known/security.txt
-  comment: 'Kontakt: soc@ntnu.no. / Contact: soc@ntnu.no.'
+  status: unknown
+  comment: 'Kontakt: soc@ntnu.no. security.txt utløp 2026-12-31. / Contact: soc@ntnu.no. security.txt expired 2026-12-31.'
 
 - name: DNB
   url: https://www.dnb.no
@@ -1271,3 +1274,858 @@
   rewards: [hall-of-fame]
   security_txt: https://www.baerum.kommune.no/.well-known/security.txt
   comment: Kortfattet policy i security.txt. Kan gi offentlig anerkjennelse for alvorlige funn. / Short policy in security.txt. May credit severe findings publicly.
+
+- name: Laerdal Medical
+  url: https://www.laerdal.com
+  platform: none
+  visibility: public
+  type: vdp
+  program_url: https://www.laerdal.com/support/customer-service/vulnerability-disclosure/
+  rewards: []
+  security_txt: https://www.laerdal.com/.well-known/security.txt
+  comment: Kan kreditere innmelderen offentlig etter retting. / May credit the reporter publicly after a fix.
+
+- name: Høyskolen Kristiania
+  url: https://www.kristiania.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://www.kristiania.no/responsible-disclosure-policy/
+  rewards: [hall-of-fame]
+  security_txt: https://www.kristiania.no/.well-known/security.txt
+  comment: security.txt utløp 2024-08-31. Bruk policysiden. / security.txt expired 2024-08-31. Use the policy page.
+
+- name: Randstad
+  url: https://www.randstad.com
+  unit: Randstad Norge
+  unit_url: https://www.randstad.no
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://www.randstad.com/report-a-security-problem/
+  rewards: []
+  security_txt: https://www.randstad.no/.well-known/security.txt
+  comment: Konsernets policy. Programmet på Intigriti er satt på pause, så bruk skjemaet på policysiden. / Group policy. The Intigriti program is suspended, so use the form on the policy page.
+
+- name: Glencore
+  url: https://www.glencore.com
+  unit: Glencore Nikkelverk
+  unit_url: https://www.nikkelverk.no
+  platform: none
+  visibility: public
+  type: vdp
+  program_url: https://www.glencore.com/service/report-vulnerability
+  rewards: []
+  security_txt: https://www.nikkelverk.no/.well-known/security.txt
+  comment: Konsernets policy. Ingen dusør. / Group policy. No bounty.
+
+- name: Zeppelin
+  url: https://www.zeppelin.com
+  unit: Zeppelin Norge
+  unit_url: https://www.zeppelin-cat.no
+  platform: none
+  visibility: public
+  type: vdp
+  program_url: https://www.zeppelin.com/de/en/security-disclosure/
+  rewards: []
+  security_txt: https://www.zeppelin-cat.no/.well-known/security.txt
+  comment: Konsernets policy. / Group policy.
+
+- name: EssilorLuxottica
+  url: https://www.essilorluxottica.com
+  unit: Brilleland og Interoptik
+  unit_url: https://www.brilleland.no
+  platform: none
+  visibility: public
+  type: vdp
+  program_url: https://essilorluxottica.vulnerability-disclosure.com/
+  rewards: []
+  security_txt: https://www.brilleland.no/.well-known/security.txt
+  comment: Konsernets policy. Samme kontakt på interoptik.no. / Group policy. Same contact on interoptik.no.
+
+- name: Varner
+  url: https://varner.com
+  unit: Dressmann
+  unit_url: https://dressmann.com
+  platform: none
+  visibility: public
+  type: rdp
+  program_url: https://riversecurity.eu/activefocus-responsible-disclosure/
+  rewards: []
+  security_txt: https://dressmann.com/.well-known/security.txt
+  comment: River Security tar imot rapporter på vegne av Dressmann. / River Security handles reports on behalf of Dressmann.
+
+- name: Horten kommune
+  url: https://www.horten.kommune.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: [hall-of-fame]
+  security_txt: https://www.horten.kommune.no/.well-known/security.txt
+  comment: Kortfattet policy i security.txt. Kan gi offentlig anerkjennelse for alvorlige funn. / Short policy in security.txt. May credit severe findings publicly.
+
+- name: Statsforvalteren
+  url: https://www.statsforvalteren.no
+  platform: none
+  visibility: public
+  type: rdp
+  rewards: []
+  security_txt: https://www.statsforvalteren.no/.well-known/security.txt
+  comment: Kortfattet policy i security.txt. Samme fil brukes av Sysselmesteren på Svalbard. / Short policy in security.txt. The Governor of Svalbard uses the same file.
+
+- name: Avinor
+  url: https://www.avinor.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.avinor.no/.well-known/security.txt
+  comment: "Kontakt: csirt@avinor.no. / Contact: csirt@avinor.no."
+
+- name: Bertel O. Steen
+  url: https://www.bos.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.bos.no/.well-known/security.txt
+  comment: "Kontakt: security@bos.no. / Contact: security@bos.no."
+
+- name: Bouvet
+  url: https://www.bouvet.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.bouvet.no/.well-known/security.txt
+  comment: "Kontakt: ciso@bouvet.no. / Contact: ciso@bouvet.no."
+
+- name: Coop Norge
+  url: https://www.coop.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.coop.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@coop.no. / Contact: sikkerhet@coop.no."
+
+- name: Franzefoss
+  url: https://www.franzefoss.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.franzefoss.no/.well-known/security.txt
+  comment: "Kontakt: it@franzefoss.no. / Contact: it@franzefoss.no."
+
+- name: Frende Forsikring
+  url: https://www.frende.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.frende.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@frende.no. / Contact: sikkerhet@frende.no."
+
+- name: Geodata
+  url: https://geodata.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://geodata.no/.well-known/security.txt
+  comment: "Kontakt: security@geodata.no. / Contact: security@geodata.no."
+
+- name: HELP Forsikring
+  url: https://help.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://help.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@help.no. / Contact: sikkerhet@help.no."
+
+- name: mnemonic
+  url: https://www.mnemonic.io
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.mnemonic.io/.well-known/security.txt
+  comment: "Kontakt: mirt@mnemonic.no. / Contact: mirt@mnemonic.no."
+
+- name: OBOS
+  url: https://www.obos.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.obos.no/.well-known/security.txt
+  comment: "Kontakt: security@OBOS.no. / Contact: security@OBOS.no."
+
+- name: REMA 1000
+  url: https://www.rema.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.rema.no/.well-known/security.txt
+  comment: "Kontakt: security@rema.no. / Contact: security@rema.no."
+
+- name: Ruter
+  url: https://ruter.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://ruter.no/.well-known/security.txt
+  comment: "Kontakt: informasjonssikkerhet@ruter.no. / Contact: informasjonssikkerhet@ruter.no."
+
+- name: Statnett
+  url: https://www.statnett.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.statnett.no/.well-known/security.txt
+  comment: "Kontakt: CSOC@statnett.no. / Contact: CSOC@statnett.no."
+
+- name: Posten Bring
+  url: https://www.postenbring.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.bring.no/.well-known/security.txt
+  comment: "Kontakt: it.sikkerhet@posten.no. Gjelder også posten.no og bring.no. / Contact: it.sikkerhet@posten.no. Also covers posten.no and bring.no."
+
+- name: Møller Mobility Group
+  url: https://moller.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://moller.no/.well-known/security.txt
+  comment: "Kontakt: itsecurity@moller.no. Samme kontakt på mollerbil.no. / Contact: itsecurity@moller.no. Same contact on mollerbil.no."
+
+- name: SpareBank 1
+  url: https://www.sparebank1.no
+  unit: EiendomsMegler 1
+  unit_url: https://www.eiendomsmegler1.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.eiendomsmegler1.no/.well-known/security.txt
+  comment: "Kontakt: security@sparebank1.no. / Contact: security@sparebank1.no."
+
+- name: Cheffelo
+  url: https://cheffelo.com
+  unit: Godtlevert
+  unit_url: https://www.godtlevert.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.godtlevert.no/.well-known/security.txt
+  comment: "Kontakt: security@cheffelo.com. / Contact: security@cheffelo.com."
+
+- name: Saint-Gobain
+  url: https://www.saint-gobain.com
+  unit: Glava
+  unit_url: https://www.glava.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://csirt.saint-gobain.io/.well-known/security.txt
+  comment: "Kontakt: csirt@saint-gobain.com. / Contact: csirt@saint-gobain.com."
+
+- name: Heidelberg Materials
+  url: https://www.heidelbergmaterials.com
+  unit: Heidelberg Materials Prefab Norge
+  unit_url: https://www.prefab.heidelbergmaterials.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.prefab.heidelbergmaterials.no/.well-known/security.txt
+  comment: "Kontakt: security.info@heidelbergmaterials.com. / Contact: security.info@heidelbergmaterials.com."
+
+- name: Sopra Steria
+  url: https://www.soprasteria.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.soprasteria.no/.well-known/security.txt
+  comment: "Kontakt: security+corpsite@soprasteria.com. / Contact: security+corpsite@soprasteria.com."
+
+- name: VINCI Energies
+  url: https://www.vinci-energies.com
+  unit: Omexom Norge
+  unit_url: https://www.omexom.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.omexom.no/.well-known/security.txt
+  comment: "Kontakt: csirt@vinci-energies.com. Samme kontakt på traftec.no. / Contact: csirt@vinci-energies.com. Same contact on traftec.no."
+
+- name: Fagforbundet
+  url: https://www.fagforbundet.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.fagforbundet.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@fagforbundet.no. / Contact: sikkerhet@fagforbundet.no."
+
+- name: Kreftforeningen
+  url: https://kreftforeningen.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://kreftforeningen.no/.well-known/security.txt
+  comment: "Kontakt: post@kreftforeningen.no. / Contact: post@kreftforeningen.no."
+
+- name: Norges Bank
+  url: https://www.norges-bank.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.norges-bank.no/.well-known/security.txt
+  comment: "Kontakt: security@norges-bank.no. / Contact: security@norges-bank.no."
+
+- name: Stortinget
+  url: https://stortinget.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://stortinget.no/.well-known/security.txt
+  comment: "Kontakt: infosec@stortinget.no. / Contact: infosec@stortinget.no."
+
+- name: Nasjonal sikkerhetsmyndighet
+  url: https://nsm.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://nsm.no/.well-known/security.txt
+  comment: "Kontakt: cert@ncsc.no. / Contact: cert@ncsc.no."
+
+- name: Nasjonal kommunikasjonsmyndighet
+  url: https://nkom.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://nkom.no/.well-known/security.txt
+  comment: "Kontakt: it-beredskap@nkom.no. / Contact: it-beredskap@nkom.no."
+
+- name: Brønnøysundregistrene
+  url: https://www.brreg.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.brreg.no/.well-known/security.txt
+  comment: "Kontakt: cybersikkerhet@brreg.no. / Contact: cybersikkerhet@brreg.no."
+
+- name: Statistisk sentralbyrå
+  url: https://www.ssb.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.ssb.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhetssenter@ssb.no. / Contact: sikkerhetssenter@ssb.no."
+
+- name: Tolletaten
+  url: https://www.toll.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.toll.no/.well-known/security.txt
+  comment: "Kontakt: security@toll.no. / Contact: security@toll.no."
+
+- name: Utlendingsdirektoratet
+  url: https://www.udi.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.udi.no/.well-known/security.txt
+  comment: "Kontakt: informasjonssikkerhet@udi.no. / Contact: informasjonssikkerhet@udi.no."
+
+- name: Arbeidstilsynet
+  url: https://www.arbeidstilsynet.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.arbeidstilsynet.no/.well-known/security.txt
+  comment: "Kontakt: secops@arbeidstilsynet.no. / Contact: secops@arbeidstilsynet.no."
+
+- name: Datatilsynet
+  url: https://www.datatilsynet.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.datatilsynet.no/.well-known/security.txt
+  comment: "Kontakt: nettsider@datatilsynet.no. / Contact: nettsider@datatilsynet.no."
+
+- name: Medietilsynet
+  url: https://www.medietilsynet.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.medietilsynet.no/.well-known/security.txt
+  comment: "Kontakt: info@medietilsynet.no. / Contact: info@medietilsynet.no."
+
+- name: Direktoratet for medisinske produkter
+  url: https://www.dmp.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.dmp.no/.well-known/security.txt
+  comment: "Kontakt: informasjonssikkerhet@dmp.no. / Contact: informasjonssikkerhet@dmp.no."
+
+- name: Direktoratet for samfunnssikkerhet og beredskap
+  url: https://www.dsb.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.dsb.no/security.txt
+  comment: "Kontakt: security@dsb.no. / Contact: security@dsb.no."
+
+- name: Landbruksdirektoratet
+  url: https://www.landbruksdirektoratet.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.landbruksdirektoratet.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@landbruksdirektoratet.no. / Contact: sikkerhet@landbruksdirektoratet.no."
+
+- name: Justervesenet
+  url: https://www.justervesenet.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.justervesenet.no/security.txt
+  comment: "Kontakt: itdrift@justervesenet.no. / Contact: itdrift@justervesenet.no."
+
+- name: Statens sivilrettsforvaltning
+  url: https://www.sivilrett.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.sivilrett.no/.well-known/security.txt
+  comment: "Kontakt: security@sivilrett.no. / Contact: security@sivilrett.no."
+
+- name: Meteorologisk institutt
+  url: https://www.met.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.met.no/.well-known/security.txt
+  comment: "Kontakt: vulnerabilities@met.no. / Contact: vulnerabilities@met.no."
+
+- name: Havforskningsinstituttet
+  url: https://www.imr.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.imr.no/.well-known/security.txt
+  comment: "Kontakt: itvakt@hi.no. / Contact: itvakt@hi.no."
+
+- name: Veterinærinstituttet
+  url: https://www.vetinst.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.vetinst.no/.well-known/security.txt
+  comment: "Kontakt: postmottak@vetinst.no. / Contact: postmottak@vetinst.no."
+
+- name: Norsk institutt for naturforskning
+  url: https://nina.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://nina.no/.well-known/security.txt
+  comment: "Kontakt: irt@nina.no. / Contact: irt@nina.no."
+
+- name: Forsvarshistorisk museum
+  url: https://www.forsvarshistoriskmuseum.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.forsvarshistoriskmuseum.no/.well-known/security.txt
+  comment: "Kontakt: post@fhm.no. / Contact: post@fhm.no."
+
+- name: HDO
+  url: https://www.hdo.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.hdo.no/.well-known/security.txt
+  comment: "Kontakt: security@hdo.no. / Contact: security@hdo.no."
+
+- name: Helse Vest
+  url: https://www.helse-vest.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-vest.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Helse Midt-Norge
+  url: https://www.helse-midt.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-midt.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Helse Nord
+  url: https://www.helse-nord.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-nord.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Helse Fonna
+  url: https://www.helse-fonna.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-fonna.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Helse Førde
+  url: https://www.helse-forde.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-forde.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Helse Nord-Trøndelag
+  url: https://www.hnt.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.hnt.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Helgelandssykehuset
+  url: https://www.helgelandssykehuset.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helgelandssykehuset.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Diakonhjemmet sykehus
+  url: https://www.diakonhjemmetsykehus.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.diakonhjemmetsykehus.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Haraldsplass diakonale sykehus
+  url: https://www.haraldsplass.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.haraldsplass.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Haugesund sanitetsforenings revmatismesykehus
+  url: https://www.hsr.as
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.hsr.as/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: NKS Olaviken
+  url: https://www.olaviken.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.olaviken.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Helse Vest IKT
+  url: https://www.helse-vest-ikt.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.helse-vest-ikt.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Hemit
+  url: https://www.hemit.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.hemit.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Luftambulansetjenesten
+  url: https://www.luftambulanse.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.luftambulanse.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Sykehusapotekene
+  url: https://www.sykehusapotekene.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.sykehusapotekene.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Sykehusapotekene i Midt-Norge
+  url: https://www.sykehusapoteket.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.sykehusapoteket.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Sykehusbygg
+  url: https://www.sykehusbygg.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.sykehusbygg.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Sykehusinnkjøp
+  url: https://www.sykehusinnkjop.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.sykehusinnkjop.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Norsk pasientskadeerstatning
+  url: https://npe.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://npe.no/.well-known/security.txt
+  comment: "Kontakt: security@nhn.no. Filen er felles for flere helsenettsteder. / Contact: security@nhn.no. The file is shared by several health websites."
+
+- name: Askøy kommune
+  url: https://askoy.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://askoy.kommune.no/.well-known/security.txt
+  comment: "Kontakt: postmottak@askoy.kommune.no. / Contact: postmottak@askoy.kommune.no."
+
+- name: Vanylven kommune
+  url: https://www.vanylven.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.vanylven.kommune.no/.well-known/security.txt
+  comment: "Kontakt: support@vanylven.kommune.no. / Contact: support@vanylven.kommune.no."
+
+- name: Romerike Avfallsforedling
+  url: https://roaf.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://roaf.no/.well-known/security.txt
+  comment: "Kontakt: kommunikasjon@roaf.no. / Contact: kommunikasjon@roaf.no."
+
+- name: DDV
+  url: https://ddv.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://ddv.no/.well-known/security.txt
+  comment: "Kontakt: security-report@ddv.no. / Contact: security-report@ddv.no."
+
+- name: Farsund kommune
+  url: https://www.farsund.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.farsund.kommune.no/security.txt
+  comment: "Kontakt: security-report@ddv.no. DDV er felles IKT-selskap for kommunene. / Contact: security-report@ddv.no. DDV is the shared municipal IT company."
+
+- name: Hægebostad kommune
+  url: https://haegebostad.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://haegebostad.kommune.no/.well-known/security.txt
+  comment: "Kontakt: security-report@ddv.no. DDV er felles IKT-selskap for kommunene. / Contact: security-report@ddv.no. DDV is the shared municipal IT company."
+
+- name: Kvinesdal kommune
+  url: https://www.kvinesdal.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.kvinesdal.kommune.no/.well-known/security.txt
+  comment: "Kontakt: security-report@ddv.no. DDV er felles IKT-selskap for kommunene. / Contact: security-report@ddv.no. DDV is the shared municipal IT company."
+
+- name: Lindesnes kommune
+  url: https://www.lindesnes.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.lindesnes.kommune.no/.well-known/security.txt
+  comment: "Kontakt: security-report@ddv.no. DDV er felles IKT-selskap for kommunene. / Contact: security-report@ddv.no. DDV is the shared municipal IT company."
+
+- name: Åseral kommune
+  url: https://www.aseral.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.aseral.kommune.no/.well-known/security.txt
+  comment: "Kontakt: security-report@ddv.no. DDV er felles IKT-selskap for kommunene. / Contact: security-report@ddv.no. DDV is the shared municipal IT company."
+
+- name: Grue kommune
+  url: https://www.grue.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.grue.kommune.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Hamar kommune
+  url: https://www.hamar.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.hamar.kommune.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Kongsvinger kommune
+  url: https://www.kongsvinger.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.kongsvinger.kommune.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Løten kommune
+  url: https://www.loten.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.loten.kommune.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Nord-Odal kommune
+  url: https://www.nord-odal.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.nord-odal.kommune.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Sør-Odal kommune
+  url: https://www.sor-odal.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://www.sor-odal.kommune.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Våler kommune i Innlandet
+  url: https://vaaler-he.kommune.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://vaaler-he.kommune.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Hedmarken brannvesen
+  url: https://hedmarken-brannvesen.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://hedmarken-brannvesen.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Hias
+  url: https://hias.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://hias.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
+
+- name: Sirkula
+  url: https://sirkula.no
+  platform: none
+  visibility: public
+  type: contact-only
+  rewards: []
+  security_txt: https://sirkula.no/.well-known/security.txt
+  comment: "Kontakt: sikkerhet@indigo-ikt.no. Indigo IKT er felles IKT-selskap for kommunene. / Contact: sikkerhet@indigo-ikt.no. Indigo IKT is the shared municipal IT company."
