@@ -20,7 +20,7 @@ Her finner du norske bug bounty-programmer, retningslinjer for ansvarlig rapport
 | `security.txt` | En fil med sikkerhetskontakten til et nettsted, beskrevet i [RFC 9116](https://datatracker.ietf.org/doc/html/rfc9116). |
 
 <!-- programs:start -->
-**215 navngitte oppføringer** · 193 aktive · 19 med usikker status · 2 på pause · 1 stengt · Sist oppdatert 2027-01-01
+**215 navngitte oppføringer** · 192 aktive · 20 med usikker status · 2 på pause · 1 stengt · Sist oppdatert 2027-01-01
 
 💰 Pengedusør · 🏆 Offentlig anerkjennelse · 👕 Profilartikler · ⚠️ Usikker status · ⏸️ På pause · 🔴 Stengt
 
@@ -98,7 +98,7 @@ Virksomheter med publiserte retningslinjer for å melde fra om sårbarheter (VDP
 |[Kahoot](https://kahoot.com)|[Retningslinjer](https://kahoot.com/disclosure-policy.txt)<br>[security.txt](https://kahoot.com/.well-known/security.txt)|Ingen oppgitt||
 |[Kahoot](https://kahoot.com) - [Motimate](https://motimateapp.com)|[Retningslinjer](https://motimateapp.com/disclosure-policy.txt)<br>[security.txt](https://motimateapp.com/.well-known/security.txt)|Ingen oppgitt||
 |[Kartverket](https://www.kartverket.no)|[Retningslinjer](https://vdp.kartverket.no/responsible-disclosure-policy.txt)<br>[security.txt](https://www.kartverket.no/.well-known/security.txt)|🏆 Hall of Fame|Dekker alle underdomener av kartverket.no og geonorge.no.|
-|[Klarbok](https://klarbok.no)|[Retningslinjer](https://klarbok.no/sikkerhet.html)|Ingen oppgitt|Se punkt 10 om ansvarlig rapportering.|
+|[Klarbok](https://klarbok.no)<br>⚠️ Usikker|[Retningslinjer](https://klarbok.no/sikkerhet.html)|Ingen oppgitt|Nettstedet svarte ikke ved kontroll i januar 2027. Se punkt 10 i policyen.|
 |[KLP](https://www.klp.no)|[Retningslinjer](https://www.klp.no/om-klp/personvern/slik-sikrer-vi-din-informasjon)<br>[security.txt](https://www.klp.no/.well-known/security.txt)|Ingen oppgitt|Kontakt: sikkerhet@klp.no, PGP foretrekkes.|
 |[Kravklar](https://kravklar.no)|[Retningslinjer](https://kravklar.no/security)<br>[security.txt](https://kravklar.no/.well-known/security.txt)|Ingen oppgitt|Se «Sårbarhetsrapportering».|
 |[Laerdal Medical](https://www.laerdal.com)|[Retningslinjer](https://www.laerdal.com/support/customer-service/vulnerability-disclosure/)<br>[security.txt](https://www.laerdal.com/.well-known/security.txt)|Ingen oppgitt|Kan kreditere innmelderen offentlig etter retting.|

@@ -6,7 +6,7 @@ The latest review comes first. Older figures apply to the date they were written
 
 ## 1. januar 2027 / 1 January 2027
 
-We ran the discovery script on 1,479 organizations in Enhetsregisteret: companies with at least 200 employees and the whole public sector. It found a `security.txt` file for 264 of them, and 223 of those results were not matched to an entry here. After reading the contact details in each file, we added 92 entries. The data now holds 215 named entries: 193 active, 19 uncertain, 2 paused and 1 closed.
+We ran the discovery script on 1,479 organizations in Enhetsregisteret: companies with at least 200 employees and the whole public sector. It found a `security.txt` file for 264 of them, and 223 of those results were not matched to an entry here. After reading the contact details in each file, we added 92 entries. The data now holds 215 named entries: 192 active, 20 uncertain, 2 paused and 1 closed.
 
 ### Lagt til / Added
 
@@ -17,6 +17,8 @@ We ran the discovery script on 1,479 organizations in Enhetsregisteret: companie
 ### Utløpte kontaktfiler / Expired contact files
 
 The files for Gjensidige, NTNU, UiO, Vipps and Vy expired on 31 December 2026 and had not been renewed on 1 January. Gjensidige and NTNU have no separate policy page and are now uncertain. The other three have one and stay active.
+
+Klarbok is also uncertain now. Its site did not respond on 1 January, either from our network or from GitHub.
 
 ### Ikke lagt til / Not added
 

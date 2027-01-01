@@ -1053,7 +1053,8 @@
   type: rdp
   program_url: https://klarbok.no/sikkerhet.html
   rewards: []
-  comment: Se punkt 10 om ansvarlig rapportering. / See section 10 on responsible disclosure.
+  status: unknown
+  comment: Nettstedet svarte ikke ved kontroll i januar 2027. Se punkt 10 i policyen. / The site did not respond in January 2027. See section 10 of the policy.
 
 - name: nimly
   url: https://nimly.no
