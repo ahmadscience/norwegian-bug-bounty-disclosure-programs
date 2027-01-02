@@ -4,6 +4,30 @@ Nyeste kontroll står øverst. Eldre tall gjelder datoen de ble skrevet. Oppdate
 
 The latest review comes first. Older figures apply to the date they were written. Current figures are in the [directory](README.md).
 
+## 1. januar 2027 / 1 January 2027
+
+We ran the discovery script on 1,479 organizations in Enhetsregisteret: companies with at least 200 employees and the whole public sector. It found a `security.txt` file for 264 of them, and 223 of those results were not matched to an entry here. After reading the contact details in each file, we added 92 entries. The data now holds 215 named entries: 192 active, 20 uncertain, 2 paused and 1 closed.
+
+### Lagt til / Added
+
+- **Published policy** · Nine entries: Laerdal Medical, Høyskolen Kristiania, Randstad Norge, Glencore Nikkelverk, Zeppelin Norge, Brilleland and Interoptik, Dressmann, Horten kommune and Statsforvalteren. The last two state a short policy in the contact file itself.
+- **Contact only** · The other 83 publish a contact file but no policy page that we could confirm. They include Norges Bank, Stortinget, NSM, Statnett, Avinor, Posten Bring, Tolletaten and 19 organizations that use the shared health contact at Norsk Helsenett.
+- **Indigo IKT** · Ten of the contact-only entries link to a shared policy at indigo-ikt.no. Our tools could not verify the certificate of that site, so we have not read the policy.
+
+### Utløpte kontaktfiler / Expired contact files
+
+The files for Gjensidige, NTNU, UiO, Vipps and Vy expired on 31 December 2026 and had not been renewed on 1 January. Gjensidige and NTNU have no separate policy page and are now uncertain. The other three have one and stay active.
+
+Klarbok is also uncertain now. Its site did not respond on 1 January, either from our network or from GitHub.
+
+### Ikke lagt til / Not added
+
+- **Sitevision** · 73 results, mostly municipalities, list only `soc@sitevision.se`, the Swedish supplier of their website platform. That is the supplier's contact, not a channel published by the municipality.
+- **Expired or undated by mistake** · Files that have expired and have no working policy page, including those for Politiet, Utdanningsdirektoratet, Sparebanken Norge, Berg-Hansen, Norwegian, Elvia, Mattilsynet and Stavanger kommune. Several expired in the last days of December and may be renewed.
+- **Supplier or unusable contact** · Files that point only to a web agency, a private email address or a placeholder address, such as those for Nille, Riksteatret, Norges musikkhøgskole and Norsk Landbruksrådgiving.
+- **Global websites** · Arm, CGI, DHL, GKN Aerospace, Meta, Microsoft, OneSubsea, Wacker, Wolt and Wärtsilä were matched through an international website with no separate Norwegian one.
+- **Already covered** · Aftenposten, VG, Vipps MobilePay, Statkraft, Helse Stavanger and Voss herad.
+
 ## 28. desember 2026 / 28 December 2026
 
 We added Sykehuset Telemark and Sunnaas sykehus. Both are named in Appendix A of the [shared policy for Helse Sør-Øst](https://www.sykehuspartner.no/4a7d73/siteassets/documents/sikkerhet/sikkerhet---regionale-bruksvilkar/en-38-responsible-disclosure-policy.pdf), and both publish a contact file that is valid until 31 December 2030. The data now holds 123 named entries: 103 active, 17 uncertain, 2 paused and 1 closed.
